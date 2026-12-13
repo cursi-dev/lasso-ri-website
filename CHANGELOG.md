@@ -5,6 +5,9 @@ publicação nem uma versão já distribuída.
 
 ## Unreleased
 
+- O processamento de seletores de SVG e as verificações de HTML usam a mesma
+  versão corrigida de `css-what` (8.1.0).
+
 - O favicon usa os ícones originais claro e escuro do Lasso RI, com cantos
   arredondados e transparentes. A variante acompanha a aparência do navegador.
 
