@@ -1,0 +1,325 @@
+.identity {
+  --fg: var(--text);
+  --action: var(--accent);
+  --canvas: var(--bg);
+  --panel: var(--surface-secondary);
+  --corner: 12px;
+  --paper: #ffffff;
+  --night: #15171a;
+}
+.identity {
+  max-width: 1120px;
+  width: calc(100% - 48px);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 104px) 0 100px;
+  color: var(--fg);
+  font-size: 17px;
+  line-height: 1.58;
+}
+.identity * {
+  box-sizing: border-box;
+}
+.identity :is(h1, h2, p, figure, figcaption) {
+  margin: 0;
+  padding: 0;
+}
+.identity :is(h1, h2) {
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  line-height: 1.06;
+  color: inherit;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.identity h1 {
+  font-size: clamp(44px, 6.6vw, 88px);
+  font-weight: 700;
+}
+.identity h2 {
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 650;
+}
+.identity p {
+  max-width: 60ch;
+  color: var(--muted);
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+.identity a {
+  color: var(--action);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.identity :is(a, button):focus-visible,
+.made-by:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+.identity .intro {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding-bottom: clamp(60px, 8vw, 108px);
+}
+.identity .intro p {
+  font-size: clamp(18px, 1.6vw, 22px);
+  max-width: 42ch;
+  line-height: 1.52;
+}
+.identity .get {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 21px;
+  background: var(--fg);
+  color: var(--canvas);
+  text-decoration: none;
+  border-radius: var(--corner);
+  margin-top: 30px;
+  min-height: 48px;
+}
+.identity .get:focus-visible {
+  outline-color: var(--action);
+}
+.identity .get:hover {
+  opacity: 0.86;
+}
+.identity .proof {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.2;
+  background: var(--panel);
+  border-radius: var(--corner);
+}
+.identity .proof img {
+  width: 49%;
+  height: auto;
+  border-radius: 23%;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--fg) 10%, transparent);
+}
+.identity section {
+  padding-block: clamp(38px, 5.6vw, 72px);
+  border-top: 1px solid var(--line);
+}
+.identity .pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 30px;
+}
+.identity .sheet {
+  border-radius: var(--corner);
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2.1;
+  border: 1px solid var(--line);
+}
+.identity .sheet.night {
+  background: var(--night);
+}
+.identity .sheet img {
+  display: block;
+  width: 53%;
+  height: auto;
+}
+.identity .sheet.square img {
+  width: 30%;
+  border-radius: 22%;
+}
+.identity figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.identity figcaption a,
+.identity .files a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.identity .small-sizes,
+.identity .files {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.identity .small-sizes img {
+  max-width: none;
+}
+.identity .files {
+  font-size: 15px;
+}
+.identity .chips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+.identity .chips button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  min-width: 0;
+}
+.identity .swatch {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  margin-bottom: 10px;
+}
+.identity .chips code {
+  font:
+    600 15px ui-monospace,
+    monospace;
+  user-select: all;
+}
+.identity .chips small {
+  font-size: 14px;
+  color: var(--muted);
+  display: block;
+}
+.identity .chips button:hover code {
+  text-decoration: underline;
+}
+.identity .status {
+  min-height: 26px;
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--fg);
+}
+.identity .applications {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: var(--panel);
+  padding: clamp(20px, 4vw, 50px);
+  margin-top: 30px;
+  border-radius: var(--corner);
+}
+.identity .applications figure {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.identity .applications figure > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  font-size: 16px;
+}
+.identity .applications figcaption {
+  min-height: auto;
+  color: var(--muted);
+}
+.identity .applications img {
+  width: auto;
+  max-width: 100%;
+}
+.identity .applications .round {
+  border-radius: 50%;
+}
+.identity .rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: baseline;
+}
+.identity .rules strong {
+  display: block;
+  font-size: clamp(25px, 4vw, 48px);
+  color: var(--fg);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.identity .wrong {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.06em;
+}
+.identity .specimen {
+  font-size: clamp(44px, 7vw, 96px);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  margin-top: 28px;
+  font-weight: 650;
+}
+.identity .specimen span {
+  font-weight: 400;
+}
+.identity .terms {
+  padding-bottom: 0;
+}
+@media (max-width: 760px) {
+  .identity .intro {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .identity .proof {
+    aspect-ratio: 1.55;
+  }
+  .identity .proof img {
+    width: 40%;
+  }
+  .identity .pairs {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .identity .chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .identity .applications {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .identity .applications figure {
+    gap: 0;
+  }
+  .identity .rules {
+    gap: 10px;
+  }
+  .identity .specimen {
+    font-size: clamp(32px, 8vw, 60px);
+  }
+}
+
+.identity .chips button:nth-child(1) .swatch {
+  background: #15171a;
+}
+.identity .chips button:nth-child(2) .swatch {
+  background: #ffffff;
+}
+.identity .chips button:nth-child(3) .swatch {
+  background: #2463eb;
+}
+.identity .chips button:nth-child(4) .swatch {
+  background: #8ab4ff;
+}
+.identity .chips button:nth-child(5) .swatch {
+  background: #101114;
+}
+.identity .on-night {
+  display: none;
+}
+.identity .on-day {
+  display: var(--icon-light-display);
+}
+.identity .on-night {
+  display: var(--icon-dark-display);
+}

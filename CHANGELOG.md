@@ -5,6 +5,8 @@ publicação nem uma versão já distribuída.
 
 ## Unreleased
 
+- Adiciona o guia de marca bilíngue, o kit e a assinatura da cursi. e identifica o responsável nos termos.
+
 - O processamento de seletores de SVG e as verificações de HTML usam a mesma
   versão corrigida de `css-what` (8.1.0).
 

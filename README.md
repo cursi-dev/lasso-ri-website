@@ -1,14 +1,16 @@
 # Lasso RI Website
 
+O Lasso RI organiza informações de relações com investidores de empresas brasileiras. Este repositório mantém o site, o guia de marca e as páginas de suporte e informações legais.
+
+O app é da [cursi.](https://cursi.dev/), estúdio independente fundado por [Patrick Fonseca](https://github.com/patrickfcf), proprietário e desenvolvedor do app.
+
+[Site](https://lassori.app/) · [Marca](https://lassori.app/marca/) · [Suporte](https://lassori.app/support/) · [Privacidade](https://lassori.app/privacy/) · [Termos](https://lassori.app/terms/) · [Licença](LICENSE)
+
 [![CI](https://github.com/patrickfcf/lasso-ri-website/actions/workflows/ci.yml/badge.svg)](https://github.com/patrickfcf/lasso-ri-website/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/patrickfcf/lasso-ri-website)](https://github.com/patrickfcf/lasso-ri-website/releases)
 [![Licença proprietária](https://img.shields.io/badge/licen%C3%A7a-propriet%C3%A1ria-lightgrey)](LICENSE)
 
-Website institucional do **Lasso RI**, uma plataforma de inteligência de
-Relações com Investidores de empresas brasileiras. O ecossistema reúne a base dos
-apps Apple e a visão planejada de Core/API, MCP, Intelligence, portal e webhooks. Português brasileiro em `/`, inglês em
-`/en/`. Domínio definido pelo proprietário: **https://lassori.app**. Contato:
-**support@lassori.app**.
+Português brasileiro em `/`, inglês em `/en/`. Contato pelo e-mail **support@lassori.app**.
 
 O app está em desenvolvimento e usa dados de exemplo. O site não anuncia dados
 ao vivo, conta, assinatura, sincronização, recomendações ou download público.
@@ -93,9 +95,9 @@ A empresa além da cotação. A identidade ativa é C2 — Monochrome + Signatur
 Richmond Ink é histórica. Consulte [design canônico e tokens](docs/design.md)
 e a governança dos quatro repositórios ali vinculada. Avalie contratos, docs e
 mensagens públicas em Apple/backend/MCP/website; revisão não obriga editar todos.
-[Apple Apps](https://github.com/patrickfcf/lasso-ri),
-[Backend](https://github.com/patrickfcf/lasso-ri-backend) e
-[MCP](https://github.com/patrickfcf/lasso-ri-mcp) compartilham a arquitetura planejada.
-[Platform Linear](https://linear.app/luneta/project/lasso-ri-platform-and-ai-ecosystem-68609d2fecc1)
-e [Apple Linear](https://linear.app/luneta/project/lasso-ri-apple-apps-signature-redesign-2dc05903995f)
-coordenam dependências. Core/API/MCP/Intelligence/portal/webhooks continuam planejados.
+Os apps Apple, o backend e o adaptador MCP compartilham a arquitetura planejada.
+Core/API/MCP/Intelligence/portal/webhooks continuam planejados.
+
+## Arquivos da marca
+
+A fonte é o diretório `Docs/Ecosystem/kit` do projeto principal do Lasso RI. Copie a pasta completa para `public/brand/kit` e compare os hashes SHA-256 com a fonte. Confira as versões localizadas ao substituir o kit. As duas assinaturas em `public/studio` são cópias exatas dos SVGs `cursi-wordmark-light` e `cursi-wordmark-dark` de `public/brand` do estúdio (v1.6.0). Atualize o par em conjunto.

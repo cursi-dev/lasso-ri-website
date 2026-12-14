@@ -1892,3 +1892,42 @@ details p {
 .brand-icon-dark {
   display: var(--icon-dark-display);
 }
+
+footer .made-by {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+footer .made-by img {
+  width: 54px;
+  height: auto;
+}
+footer .made-by:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+footer .made-by:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.studio-dark {
+  display: none;
+}
+
+.footer-bottom {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.made-by .studio-light {
+  display: var(--icon-light-display);
+}
+.made-by .studio-dark {
+  display: var(--icon-dark-display);
+}

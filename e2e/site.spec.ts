@@ -1,7 +1,14 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-for (const path of ['/', '/en/', '/support/', '/en/privacy/']) {
+for (const path of [
+  '/',
+  '/en/',
+  '/support/',
+  '/en/privacy/',
+  '/marca/',
+  '/en/brand/',
+]) {
   test(`${path} is accessible, responsive and free of browser errors`, async ({
     page,
   }) => {
@@ -325,3 +332,23 @@ for (const path of ['/', '/en/']) {
     ).toEqual([]);
   });
 }
+
+test('brand files and studio credit follow explicit appearance across languages', async ({
+  page,
+}) => {
+  await page.goto('/marca/');
+  await page.locator('.theme-picker summary').click();
+  await page.locator('#theme-dark').check();
+  await page.locator('.theme-picker summary').click();
+  const signature = page.getByRole('link', { name: 'Made by cursi.' });
+  await expect(signature).toHaveAttribute('href', 'https://cursi.dev/');
+  await expect(signature.locator('img:visible')).toHaveAttribute(
+    'src',
+    '/studio/cursi-wordmark-dark.svg',
+  );
+  await expect(page.locator('.applications img:visible')).toHaveCount(3);
+  await page.locator('[data-language]').click();
+  await expect(page).toHaveURL(/\/en\/brand\/\?theme=dark/);
+  await expect(page.locator('#theme-dark')).toBeChecked();
+  await expect(page.locator('.identity a[download]')).toHaveCount(11);
+});

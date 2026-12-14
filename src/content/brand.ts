@@ -1,0 +1,68 @@
+export const brandCopy = {
+  pt: {
+    brand: 'Marca',
+    download: 'Baixar kit',
+    logo: 'Logotipo',
+    light: 'Fundo claro',
+    dark: 'Fundo escuro',
+    mono: 'Preto',
+    white: 'Branco',
+    icon: 'Ícone',
+    avatar: 'Avatar',
+    colors: 'Cores',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    manual: 'Selecione o código para copiar',
+    type: 'Tipografia',
+    uses: 'A marca em uso',
+    yes: 'Use',
+    no: 'Evite',
+    terms: 'Uso da marca',
+    contact: 'Contato',
+    learn: 'Conheça a cursi.',
+    sizes: 'Tamanhos e margens',
+    header: 'Cabeçalho',
+    credit: 'Assinatura',
+    intro:
+      'O mascote aproxima o leitor das empresas. O nome fica em uma só linha, com RI em maiúsculas. Preto, branco e cinza dão espaço aos dados. O azul indica onde agir.',
+    fonts:
+      'Use a fonte do sistema para textos e algarismos tabulares para valores. As fontes Apple seguem a licença da plataforma e não integram o kit.',
+    spacing:
+      'Reserve metade da altura do nome em cada lado e um quarto da largura do ícone ao redor dele. Use o nome a partir de 104 px de largura, o avatar a partir de 32 px e o favicon a partir de 16 px.',
+    policy:
+      'Ao citar o app da cursi. em reportagens e resenhas, use os arquivos oficiais. Preserve cores e proporções. Evite filtros, distorções ou qualquer sugestão de parceria ou endosso. Para outros usos, peça autorização.',
+  },
+  en: {
+    brand: 'Brand',
+    download: 'Download kit',
+    logo: 'Wordmark',
+    light: 'Light background',
+    dark: 'Dark background',
+    mono: 'Black',
+    white: 'White',
+    icon: 'Icon',
+    avatar: 'Avatar',
+    colors: 'Colors',
+    copy: 'Copy',
+    copied: 'Copied',
+    manual: 'Select the code to copy it',
+    type: 'Typography',
+    uses: 'Brand in use',
+    yes: 'Use',
+    no: 'Avoid',
+    terms: 'Brand use',
+    contact: 'Contact',
+    learn: 'Meet cursi.',
+    sizes: 'Size and clear space',
+    header: 'Header',
+    credit: 'Signature',
+    intro:
+      'The mascot puts a face to investor relations. Keep the name on one line with RI in capitals. Black, white and gray give the figures room. Blue marks an action.',
+    fonts:
+      'Use system text and tabular figures for amounts. Apple fonts are subject to platform licensing and are not included in the kit.',
+    spacing:
+      'Leave half the name’s height around the wordmark and a quarter of the icon’s width around the icon. Use the name at 104 px wide or more, avatars at 32 px and favicons at 16 px or larger.',
+    policy:
+      'Use these files in editorial coverage and reviews of the app by cursi. Keep the original colors and proportions. Avoid filters, stretching and any suggestion of affiliation or endorsement. Ask permission for other uses.',
+  },
+} as const;

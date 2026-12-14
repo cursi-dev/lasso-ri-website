@@ -263,18 +263,45 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
         </nav>
         <nav aria-label={locale === 'pt-BR' ? 'Informações' : 'Information'}>
           <strong>Lasso RI</strong>
+          <a href={pagePath(locale, 'brand')}>
+            {locale === 'en' ? 'Brand' : 'Marca'}
+          </a>
+          <a href={pagePath(locale, 'support')}>{t.nav[2]}</a>
           {footerPages.map((key, i) => (
             <a href={pagePath(locale, key)}>{t.footerLinks[i]}</a>
           ))}
           <a href={pagePath(locale, 'how-we-build')}>{t.nav[1]}</a>
-          <a href={pagePath(locale, 'support')}>{t.nav[2]}</a>
+          <a href="mailto:support@lassori.app">
+            {locale === 'en' ? 'Contact' : 'Contato'}
+          </a>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>
           © {new Date().getFullYear()} Patrick Fonseca. {t.rights}
         </span>
-        <a href="mailto:support@lassori.app">support@lassori.app</a>
+        <a
+          href="https://cursi.dev/"
+          class="made-by"
+          lang="en"
+          aria-label="Made by cursi."
+        >
+          Made by
+          <img
+            class="studio-light"
+            src="/studio/cursi-wordmark-light.svg"
+            alt=""
+            width="54"
+            height="17"
+          />
+          <img
+            class="studio-dark"
+            src="/studio/cursi-wordmark-dark.svg"
+            alt=""
+            width="54"
+            height="17"
+          />
+        </a>
       </div>
     </footer>
     <script>
@@ -304,6 +331,34 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
           url.hash = window.location.hash;
           link.href = url.href;
         });
+      // Carry the explicit choice between pages without cookies or storage.
+      const preference = new URLSearchParams(location.search).get('theme');
+      if (preference === 'light' || preference === 'dark') {
+        const radio = document.querySelector<HTMLInputElement>(
+          '#theme-' + preference,
+        );
+        if (radio) radio.checked = true;
+      }
+      function themeLinks() {
+        const selected = document.querySelector<HTMLInputElement>(
+          'input[name="theme"]:checked',
+        )?.value;
+        for (const link of document.querySelectorAll<HTMLAnchorElement>(
+          'a[href^="/"], a[data-language]',
+        )) {
+          const url = new URL(link.href);
+          if (url.origin !== location.origin || link.hasAttribute('download'))
+            continue;
+          if (selected === 'dark' || selected === 'light')
+            url.searchParams.set('theme', selected);
+          else url.searchParams.delete('theme');
+          link.href = url.pathname + url.search + url.hash;
+        }
+      }
+      themeLinks();
+      document
+        .querySelectorAll('input[name="theme"]')
+        .forEach((radio) => radio.addEventListener('change', themeLinks));
     </script>
   </body>
 </html>
