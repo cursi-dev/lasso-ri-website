@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { brandCopy } from '../content/brand';
+import type { Locale } from '../content/site';
+import '../styles/identity.css';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = brandCopy[locale === 'en' ? 'en' : 'pt'];
+const colors = ['#15171A', '#FFFFFF', '#2463EB', '#8AB4FF', '#101114'];
+const base = '/brand/kit/';
+const styles = [
+  ['light', t.light],
+  ['dark', t.dark],
+  ['mono', t.mono],
+  ['white', t.white],
+] as const;
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.brand + ' | Lasso RI'}
+  page="brand"
+  description={t.intro}
+>
+  <div class="identity">
+    <div class="intro">
+      <div>
+        <h1>{t.brand} · Lasso RI</h1>
+        <p>{t.intro}</p>
+        <a class="get" href={base + 'lasso-brand.zip'} download>
+          {t.download} <span>ZIP ↓</span>
+        </a>
+      </div>
+      <div class="proof">
+        <img
+          class="on-day"
+          src={base + 'icon-light.png'}
+          alt="Lasso RI"
+          width="1024"
+          height="1024"
+        />
+        <img
+          class="on-night"
+          src={base + 'icon-dark.png'}
+          alt="Lasso RI"
+          width="1024"
+          height="1024"
+        />
+      </div>
+    </div>
+    <section>
+      <h2>{t.logo}</h2>
+      <div class="pairs">
+        {styles.map(([variant, label]) => (
+          <figure>
+            <div
+              class={
+                variant === 'dark' || variant === 'white'
+                  ? 'sheet night'
+                  : 'sheet'
+              }
+            >
+              <img src={base + 'wordmark-' + variant + '.svg'} alt="Lasso RI" />
+            </div>
+            <figcaption>
+              {label}
+              <a
+                href={base + 'wordmark-' + variant + '.svg'}
+                download
+                aria-label={t.logo + ' · ' + label + ' SVG'}
+              >
+                SVG ↓
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+    <section>
+      <h2>{t.icon} · Favicon</h2>
+      <div class="pairs">
+        {styles.slice(0, 2).map(([variant, label]) => (
+          <figure>
+            <div
+              class={variant === 'dark' ? 'sheet night square' : 'sheet square'}
+            >
+              <img
+                loading="lazy"
+                src={base + 'icon-' + variant + '.png'}
+                alt="Lasso RI"
+              />
+            </div>
+            <figcaption>
+              {label}
+              <a
+                href={base + 'icon-' + variant + '.png'}
+                download
+                aria-label={t.icon + ' · ' + label + ' PNG'}
+              >
+                1024 px · PNG ↓
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="files">
+        <a href={base + 'avatar.png'} download>
+          {t.avatar} · 256 px ↓
+        </a>
+        {[16, 32].map((size) => (
+          <a href={base + 'favicon-' + size + '.png'} download>
+            <img
+              src={base + 'favicon-' + size + '.png'}
+              width={size}
+              height={size}
+              alt=""
+            />
+            &nbsp; Favicon · {size} px ↓
+          </a>
+        ))}
+      </div>
+    </section>
+    <section>
+      <h2>{t.sizes}</h2>
+      <p>{t.spacing}</p>
+      <div class="small-sizes">
+        <img
+          src={base + 'wordmark-light.svg'}
+          class="on-day"
+          width="104"
+          alt="Lasso RI"
+        />
+        <img
+          src={base + 'wordmark-dark.svg'}
+          class="on-night"
+          width="104"
+          alt="Lasso RI"
+        />{' '}
+        104 px · <img src={base + 'avatar.png'} width="32" height="32" alt="" />
+        32 px ·{' '}
+        <img src={base + 'favicon-16.png'} width="16" height="16" alt="" />
+        16 px
+      </div>
+    </section>
+    <section>
+      <h2>{t.colors}</h2>
+      <div class="chips">
+        {colors.map((color) => (
+          <button
+            type="button"
+            data-color={color}
+            aria-label={t.copy + ' ' + color}
+          >
+            <span class="swatch"></span>
+            <code>{color}</code>
+            <small>{t.copy}</small>
+          </button>
+        ))}
+      </div>
+      <p
+        class="status"
+        role="status"
+        data-done={t.copied}
+        data-manual={t.manual}
+      ></p>
+    </section>
+    <section>
+      <h2>{t.type}</h2>
+      <div class="specimen">
+        Lasso RI <span>Aa 0123</span>
+      </div>
+      <p>{t.fonts}</p>
+    </section>
+    <section>
+      <h2>{t.uses}</h2>
+      <div class="applications">
+        <figure>
+          <div>
+            <img
+              class="on-day"
+              height="30"
+              src={base + 'wordmark-light.svg'}
+              alt="Lasso RI"
+            />
+            <img
+              class="on-night"
+              height="30"
+              src={base + 'wordmark-dark.svg'}
+              alt="Lasso RI"
+            />
+          </div>
+          <figcaption>{t.header}</figcaption>
+        </figure>
+        <figure>
+          <div>
+            <img
+              class="round"
+              width="42"
+              height="42"
+              src={base + 'avatar.png'}
+              alt=""
+            />
+            Lasso RI
+          </div>
+          <figcaption>{t.avatar}</figcaption>
+        </figure>
+        <figure>
+          <div lang="en">
+            Made by{' '}
+            <img
+              class="on-day"
+              height="17"
+              src="/studio/cursi-wordmark-light.svg"
+              alt="cursi."
+            />
+            <img
+              class="on-night"
+              height="17"
+              src="/studio/cursi-wordmark-dark.svg"
+              alt="cursi."
+            />
+          </div>
+          <figcaption>{t.credit}</figcaption>
+        </figure>
+      </div>
+      <div class="rules">
+        <p>
+          {t.yes}
+          <strong>Lasso RI</strong>
+        </p>
+        <p>
+          {t.no}
+          <strong class="wrong">LassoRI</strong>
+        </p>
+      </div>
+    </section>
+    <section class="terms">
+      <h2>{t.terms}</h2>
+      <p>{t.policy}</p>
+      <div class="files">
+        <a href="mailto:team@cursi.dev">team@cursi.dev</a>
+        <a href={base + 'BRAND_USAGE.md'} download>
+          {t.terms} ↓
+        </a>
+      </div>
+    </section>
+  </div>
+  <script>
+    const status = document.querySelector<HTMLElement>('.identity .status');
+    document
+      .querySelectorAll<HTMLButtonElement>('.identity [data-color]')
+      .forEach((button) => {
+        button.addEventListener('click', async () => {
+          const color = button.dataset.color;
+          if (!color || !status) return;
+          try {
+            await navigator.clipboard.writeText(color);
+            status.textContent = status.dataset.done + ' ' + color;
+          } catch {
+            const code = button.querySelector('code');
+            if (code) {
+              const range = document.createRange();
+              range.selectNodeContents(code);
+              const selection = window.getSelection();
+              selection?.removeAllRanges();
+              selection?.addRange(range);
+            }
+            status.textContent = status.dataset.manual + ' ' + color;
+          }
+        });
+      });
+  </script>
+</BaseLayout>

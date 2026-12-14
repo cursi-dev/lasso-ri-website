@@ -39,6 +39,15 @@ const t = copy[locale];
           <p>{section.text}</p>
         </section>
       ))}
+      {page === 'terms' && (
+        <p>
+          <a href={pagePath(locale, 'privacy')}>{t.footerLinks[0]}</a> ·{' '}
+          <a href={pagePath(locale, 'brand')}>
+            {locale === 'en' ? 'Brand' : 'Marca'}
+          </a>{' '}
+          · <a href={contactUrl}>support@lassori.app</a>
+        </p>
+      )}
     </div>
     {['support', 'privacy', 'accessibility'].includes(page) && (
       <aside class="contact">

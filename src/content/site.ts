@@ -162,7 +162,7 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
       sections: [
         {
           title: 'Um projeto em desenvolvimento',
-          text: 'O site apresenta a proposta e o estágio atual do Lasso RI. A base do app usa dados de exemplo, e não há disponibilidade pública, cobertura de empresas ou prazo de lançamento garantidos.',
+          text: 'O Lasso RI é um app da cursi., estúdio independente de Patrick Fonseca, proprietário e desenvolvedor do app. O site apresenta a proposta e o estágio atual do Lasso RI. A base do app usa dados de exemplo, e não há disponibilidade pública, cobertura de empresas ou prazo de lançamento garantidos.',
         },
         {
           title: 'Dados demonstrativos',
@@ -174,7 +174,7 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
         },
         {
           title: 'Propriedade do projeto',
-          text: 'Lasso RI, seu código, documentação e assets são proprietários. O acesso ao site não concede uma licença para redistribuir esses materiais. Componentes de terceiros permanecem sujeitos às respectivas licenças.',
+          text: 'Lasso RI, seu código, documentação e assets são proprietários. O acesso ao site não concede uma licença para redistribuir esses materiais. O guia da marca especifica as permissões editoriais. Componentes de terceiros permanecem sujeitos às respectivas licenças.',
         },
         {
           title: 'Próximas versões',
@@ -321,7 +321,7 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
       sections: [
         {
           title: 'A project in development',
-          text: 'This website presents Lasso RI’s purpose and current stage. The app foundation uses sample data. Public availability, company coverage and a launch date are not guaranteed.',
+          text: 'Lasso RI is an app by cursi., the independent studio of Patrick Fonseca, the app’s owner and developer. This website presents Lasso RI’s purpose and current stage. The app foundation uses sample data. Public availability, company coverage and a launch date are not guaranteed.',
         },
         {
           title: 'Demonstration data',
@@ -333,7 +333,7 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
         },
         {
           title: 'Project ownership',
-          text: 'Lasso RI, its source code, documentation and assets are proprietary. Access to the website does not grant a license to redistribute these materials. Third-party components remain subject to their respective licenses.',
+          text: 'Lasso RI, its source code, documentation and assets are proprietary. Access to the website does not grant a license to redistribute these materials. The brand guide specifies editorial permissions. Third-party components remain subject to their respective licenses.',
         },
         {
           title: 'Future versions',

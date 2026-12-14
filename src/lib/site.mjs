@@ -22,6 +22,7 @@ export function resolveSiteUrl(value) {
 export const locales = ['pt-BR', 'en'];
 export const pageKeys = [
   'home',
+  'brand',
   'support',
   'privacy',
   'terms',
@@ -34,5 +35,6 @@ export function pagePath(locale, page = 'home') {
   if (!locales.includes(locale) || !pageKeys.includes(page))
     throw new Error('Unknown locale or page');
   const prefix = locale === 'en' ? '/en/' : '/';
+  if (page === 'brand') return locale === 'pt-BR' ? '/marca/' : '/en/brand/';
   return page === 'home' ? prefix : `${prefix}${page}/`;
 }
