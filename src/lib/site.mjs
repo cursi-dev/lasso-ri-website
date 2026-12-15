@@ -24,6 +24,7 @@ export const pageKeys = [
   'home',
   'brand',
   'support',
+  'contact',
   'privacy',
   'terms',
   'accessibility',

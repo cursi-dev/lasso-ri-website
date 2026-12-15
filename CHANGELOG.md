@@ -5,6 +5,9 @@ publicação nem uma versão já distribuída.
 
 ## Unreleased
 
+- Adiciona contato geral em português e inglês, suporte com perguntas frequentes
+  e cópia de endereços. Alinha o guia de marca e o ZIP ao contato do Lasso RI.
+
 - Adiciona o guia de marca bilíngue, o kit e a assinatura da cursi. e identifica o responsável nos termos.
 
 - O processamento de seletores de SVG e as verificações de HTML usam a mesma

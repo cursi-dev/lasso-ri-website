@@ -1,0 +1,16 @@
+---
+import { copy, type Locale } from '../content/site';
+interface Props {
+  locale: Locale;
+}
+const t = copy[Astro.props.locale];
+---
+
+<div class="faq-list">
+  {t.faqs.map(([question, answer]) => (
+    <details>
+      <summary>{question}</summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</div>

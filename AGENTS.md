@@ -23,6 +23,7 @@
 - Não crie abstrações, pastas vazias, dependências ou serviços sem necessidade.
 - SITE_URL é origem pública, INDEX_SITE habilita indexação no build. Nenhum dos
   dois é segredo. Nunca copie valores de outro produto.
+- Consulte [Contatos](docs/contacts.md) e use o objeto `contacts` de `src/content/site.ts` para os e-mails públicos. Preserve os destinatários nos dois idiomas.
 - Mudanças de dados, e-mail, hosting ou analytics exigem revisão da privacidade.
 
 ## Git, qualidade e entrega

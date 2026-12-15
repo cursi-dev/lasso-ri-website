@@ -26,7 +26,7 @@ pelo Node sem uma etapa de compilação. `src/styles` concentra tokens e layout.
 
 ## Rotas e SEO
 
-Português brasileiro em `/`; inglês em `/en/`. Em cada idioma: home, `support/`,
+Português brasileiro em `/`; inglês em `/en/`. Em cada idioma: home, `marca/` (ou `brand/` em inglês), `support/`, `contact/`,
 `privacy/`, `terms/`, `accessibility/`, `roadmap/`, `how-we-build/`.
 Todos os caminhos usam barra final. `/404.html` é bilíngue e não indexável.
 Cloudflare responde 404 para caminhos desconhecidos, sem fallback de SPA.
@@ -46,7 +46,7 @@ A navegação continua funcional sem JavaScript, sem preservar query/fragmento.
 ## Integrações reais
 
 - Cloudflare: arquivos estáticos, TLS/domínio quando conectado, headers e cache.
-- `mailto:support@lassori.app`: abre o cliente de e-mail, sem formulário ou Resend.
+- [Suporte e equipe](contacts.md) abrem o cliente de e-mail. O site não envia mensagens nem recebe envios de formulário.
 - GitHub: código, pull requests e validação, fora da navegação de visitantes.
 
 O código da aplicação não define cookies, analytics, dados financeiros ou segredos

@@ -31,8 +31,7 @@ O registrador continua sendo a Hostinger; não houve transferência de registro.
 
 A autenticação e os registros de e-mail são separados. Os registros MX observados
 na Cloudflare apontam para iCloud Mail; SPF e DKIM também estão presentes. Foram
-somente consultados, sem alterações pelo agente. Confirme que a caixa ou alias
-`support@lassori.app` recebe e envia mensagens. Nenhum e-mail de teste foi enviado.
+somente consultados, sem alterações pelo agente. Confira os [dois canais oficiais](contacts.md) antes de publicar. Nenhum e-mail de teste foi enviado.
 
 ## Deploys futuros
 

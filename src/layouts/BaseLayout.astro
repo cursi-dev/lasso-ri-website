@@ -4,7 +4,7 @@ import designTokens from '../design/tokens.json';
 import { Image, getImage } from 'astro:assets';
 import brandIcon from '../../public/assets/lasso-icon.png';
 import darkBrandIcon from '../../public/assets/lasso-icon-dark.png';
-import { copy, type Locale } from '../content/site';
+import { contacts, copy, type Locale } from '../content/site';
 import { pagePath } from '../lib/site.mjs';
 interface Props {
   locale: Locale;
@@ -177,6 +177,12 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
           {navigation.map(([label, id]) => (
             <a href={`${pagePath(locale)}#${id}`}>{label}</a>
           ))}
+          <a
+            href={pagePath(locale, 'support')}
+            aria-current={page === 'support' ? 'page' : undefined}
+          >
+            {t.nav[2]}
+          </a>
         </nav>
         <div class="header-tools">
           <details class="theme-picker">
@@ -237,7 +243,12 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
                 </a>
               ))}
               <a href={pagePath(locale, 'how-we-build')}>{t.nav[1]}</a>
-              <a href={pagePath(locale, 'support')}>{t.nav[2]}</a>
+              <a
+                href={pagePath(locale, 'support')}
+                aria-current={page === 'support' ? 'page' : undefined}
+              >
+                {t.nav[2]}
+              </a>
             </nav>
           </details>
         </div>
@@ -253,27 +264,29 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
             Lasso <span>RI</span>
           </a>
           <p>{t.footer}</p>
-          <small>{t.eyebrow}</small>
+          <div class="footer-contacts">
+            <a href={`mailto:${contacts.support}`}>{contacts.support}</a>
+            <a href={`mailto:${contacts.team}`}>{contacts.team}</a>
+          </div>
         </div>
         <nav aria-label={locale === 'pt-BR' ? 'Plataforma' : 'Platform'}>
           <strong>{locale === 'pt-BR' ? 'Plataforma' : 'Platform'}</strong>
           {navigation.map(([label, id]) => (
             <a href={`${pagePath(locale)}#${id}`}>{label}</a>
           ))}
-        </nav>
-        <nav aria-label={locale === 'pt-BR' ? 'Informações' : 'Information'}>
-          <strong>Lasso RI</strong>
           <a href={pagePath(locale, 'brand')}>
             {locale === 'en' ? 'Brand' : 'Marca'}
           </a>
+          <a href={pagePath(locale, 'how-we-build')}>{t.nav[1]}</a>
+        </nav>
+        <nav aria-label={locale === 'pt-BR' ? 'Informações' : 'Information'}>
+          <strong>Lasso RI</strong>
           <a href={pagePath(locale, 'support')}>{t.nav[2]}</a>
+          <a href={pagePath(locale, 'contact')}>{t.contact}</a>
           {footerPages.map((key, i) => (
             <a href={pagePath(locale, key)}>{t.footerLinks[i]}</a>
           ))}
-          <a href={pagePath(locale, 'how-we-build')}>{t.nav[1]}</a>
-          <a href="mailto:support@lassori.app">
-            {locale === 'en' ? 'Contact' : 'Contato'}
-          </a>
+          <a href={`${pagePath(locale)}#faq`}>{t.faqLabel}</a>
         </nav>
       </div>
       <div class="footer-bottom">

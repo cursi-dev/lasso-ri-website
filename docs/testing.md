@@ -4,23 +4,25 @@
 integridade do repositório, build, testes do HTML e navegador. CI usa a mesma
 sequência e executa um segundo build indexável para validar a configuração pública.
 
-| Camada                | O que protege                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------ |
-| Node Test Runner      | URLs canônicas seguras, locale e contrato de caminhos                                |
-| Cheerio sobre dist    | 14 páginas, idiomas, um h1, links, assets, metadata e OG 1200×630                    |
-| Build SEO             | robots, sitemap, canonical, alternates, x-default, microdata e 404                   |
-| Playwright + Wrangler | assets locais, CSP, redirects, status 404 e ausência de erros                        |
-| axe                   | WCAG A/AA até tags 2.2 em home PT/EN, suporte, privacidade e controles expandidos    |
-| Navegação             | idioma com query/hash, FAQ, skip link, menu móvel, teclado e Escape                  |
-| Sem JavaScript        | leitura, idioma, menu, Light/Dark/Sistema, datas e camadas Core/API                  |
-| Adaptação             | 320/393/768/1920/2560 px, texto a 200% sem sobreposição do hero e movimento reduzido |
-| Estabilidade          | CLS laboratorial <0,1 e nenhuma requisição de recurso externo                        |
+| Camada                | O que protege                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Node Test Runner      | URLs canônicas seguras, locale e contrato de caminhos                                      |
+| Cheerio sobre dist    | 18 páginas, idiomas, um h1, links, assets, metadata e OG 1200×630                          |
+| Build SEO             | robots, sitemap, canonical, alternates, x-default, microdata e 404                         |
+| Playwright + Wrangler | assets locais, CSP, redirects, status 404 e ausência de erros                              |
+| axe                   | WCAG A/AA até tags 2.2 em home PT/EN, suporte, contato, privacidade e controles expandidos |
+| Navegação             | idioma com query/hash, FAQ, skip link, menu móvel, teclado e Escape                        |
+| Sem JavaScript        | leitura, idioma, menu, Light/Dark/Sistema, datas e camadas Core/API                        |
+| Adaptação             | 320/393/768/1920/2560 px, texto a 200% sem sobreposição do hero e movimento reduzido       |
+| Estabilidade          | CLS laboratorial <0,1 e nenhuma requisição de recurso externo                              |
 
 Playwright roda Chromium em desktop/claro, desktop/escuro, mobile/claro e
 mobile/escuro, com dois workers. Testes de screenshot geram homepage PT/EN e
 Signature em `test-results/`; o CI os disponibiliza como artifact
 `website-browser-qa` por 14 dias. Traces ficam em falhas. Não versionar relatórios.
-Os testes não acessam mercado, backend, produção ou e-mail.
+Os testes não acessam mercado, backend, produção ou e-mail. Verificam
+destinatários no HTML, cópia dos dois endereços pelo teclado e disponibilidade
+dos links de suporte e da FAQ sem JavaScript.
 
 Axe é executado em contexto com JavaScript habilitado para instrumentação.
 Os fluxos sem JS são verificados separadamente com `javaScriptEnabled: false`:

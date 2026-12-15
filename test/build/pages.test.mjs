@@ -19,6 +19,40 @@ for (const locale of locales) {
       const $ = await documentAt(route);
       assert.equal($('html').attr('lang'), locale);
       assert.equal($('h1').length, 1);
+      assert.equal(
+        $('header.site-header a[href="' + pagePath(locale, 'support') + '"]')
+          .length,
+        2,
+      );
+      assert.equal(
+        $('footer a[href="' + pagePath(locale, 'contact') + '"]').length,
+        1,
+      );
+      const allowed = ['support@lassori.app', 'team@lassori.app'];
+      for (const email of allowed)
+        assert.equal(
+          $(`footer a[href="mailto:${email}"]`).text().trim(),
+          email,
+        );
+      for (const link of $('a[href^="mailto:"]').toArray()) {
+        const recipient = $(link).attr('href').slice(7);
+        assert.ok(allowed.includes(recipient));
+        if ($(link).text().includes('@'))
+          assert.equal($(link).text().trim(), recipient);
+      }
+      if (page === 'support' || page === 'contact') {
+        assert.equal(
+          $('main a.button').attr('href'),
+          'mailto:' + (page === 'support' ? allowed[0] : allowed[1]),
+        );
+        for (const email of allowed)
+          assert.equal($(`main button[data-copy-email="${email}"]`).length, 1);
+      }
+      if (page === 'brand')
+        assert.equal(
+          $('main a[href^="mailto:"]').attr('href'),
+          'mailto:team@lassori.app',
+        );
       assert.equal($('main').length, 1);
       assert.match($('title').text(), /Lasso RI/);
       assert.ok($('meta[name="description"]').attr('content')?.length > 20);

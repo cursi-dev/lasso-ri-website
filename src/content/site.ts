@@ -1,12 +1,16 @@
 export type Locale = 'pt-BR' | 'en';
 export type PageKey =
   | 'support'
+  | 'contact'
   | 'privacy'
   | 'terms'
   | 'accessibility'
   | 'roadmap'
   | 'how-we-build';
-export const contactUrl = 'mailto:support@lassori.app';
+export const contacts = {
+  support: 'support@lassori.app',
+  team: 'team@lassori.app',
+} as const;
 
 export const copy = {
   'pt-BR': {
@@ -46,7 +50,16 @@ export const copy = {
     footerLinks: ['Privacidade', 'Termos', 'Acessibilidade', 'Próximos passos'],
     rights: 'Todos os direitos reservados.',
     back: 'Voltar ao início',
-    contact: 'support@lassori.app',
+    contact: 'Contato',
+    contactTeam: 'Contato geral',
+    supportAction: 'Falar com o suporte',
+    teamAction: 'Falar com a equipe',
+    copyEmail: 'Copiar e-mail',
+    copied: 'E-mail copiado',
+    copyFailed: 'Selecione o endereço para copiar.',
+    faqLabel: 'Perguntas frequentes',
+    helpNote: 'Para parcerias, imprensa e uso da marca, escreva para a equipe.',
+    appQuestions: 'Dúvidas sobre o app?',
     contactNote:
       'Abre seu aplicativo de e-mail. Evite enviar dados pessoais ou financeiros desnecessários.',
     notFound: 'Esta página não foi encontrada.',
@@ -90,7 +103,16 @@ export const copy = {
     footerLinks: ['Privacy', 'Terms', 'Accessibility', 'Next steps'],
     rights: 'All rights reserved.',
     back: 'Back to home',
-    contact: 'support@lassori.app',
+    contact: 'Contact',
+    contactTeam: 'General inquiries',
+    supportAction: 'Contact support',
+    teamAction: 'Email the team',
+    copyEmail: 'Copy email',
+    copied: 'Email copied',
+    copyFailed: 'Select the email address to copy it.',
+    faqLabel: 'Frequently asked questions',
+    helpNote: 'For partnerships, press and brand use, email the team.',
+    appQuestions: 'Questions about the app?',
     contactNote:
       'Opens your email app. Avoid sending unnecessary personal or financial data.',
     notFound: 'This page could not be found.',
@@ -106,29 +128,26 @@ export interface Article {
 }
 export const articles: Record<Locale, Record<PageKey, Article>> = {
   'pt-BR': {
-    support: {
-      title: 'Vamos conversar.',
+    contact: {
+      title: 'Contato geral',
       intro:
-        'Dúvidas, sugestões e relatos ajudam a construir o Lasso RI com mais clareza.',
+        'Fale com a equipe do Lasso RI sobre parcerias, imprensa ou uso da marca.',
+      sections: [],
+    },
+    support: {
+      title: 'Como podemos ajudar?',
+      intro: 'Envie sua dúvida, sugestão ou relato de problema com o Lasso RI.',
       sections: [
         {
           title: 'O que incluir no seu relato',
-          text: 'Descreva o que tentou fazer, o que aconteceu e qual dispositivo estava usando. Se possível, informe a versão do sistema. Remova informações pessoais de capturas de tela.',
-        },
-        {
-          title: 'Contato disponível',
-          text: 'Envie sua mensagem para support@lassori.app pelo link abaixo. O envio acontece no seu aplicativo de e-mail; este site não armazena formulários nem promete um prazo de resposta.',
-        },
-        {
-          title: 'Sobre os dados do app',
-          text: 'A versão atual usa exemplos. Se um valor ou anúncio parecer desatualizado, lembre que o catálogo não é um serviço de informações financeiras ao vivo.',
+          text: 'Conte o que você tentou fazer, o que aconteceu e qual dispositivo usou. Se possível, informe a versão do sistema. Oculte informações pessoais nas capturas de tela.',
         },
       ],
     },
     privacy: {
       title: 'Privacidade, com clareza.',
       intro:
-        'Esta página descreve o site e a versão atual do app com dados de exemplo. Revisada em 8 de novembro de 2026.',
+        'Esta página descreve o site e a versão atual do app com dados de exemplo. Revisada em 15 de dezembro de 2026.',
       sections: [
         {
           title: 'Ao visitar este site',
@@ -148,7 +167,7 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
         },
         {
           title: 'Contato por e-mail',
-          text: 'Se você escrever para support@lassori.app, o endereço e o conteúdo enviados serão usados para tratar sua solicitação. Não envie senhas, extratos ou dados financeiros desnecessários.',
+          text: 'Se você enviar um e-mail para a equipe ou para o suporte, o endereço e o conteúdo enviados serão usados para tratar sua solicitação. Não envie senhas, extratos ou dados financeiros desnecessários.',
         },
         {
           title: 'Quando esta página muda',
@@ -264,29 +283,27 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
     },
   },
   en: {
-    support: {
-      title: 'Let’s talk.',
+    contact: {
+      title: 'General inquiries',
       intro:
-        'Questions, suggestions and reports help us build a clearer Lasso RI.',
+        'Reach the Lasso RI team for partnerships, press inquiries or permission to use the brand.',
+      sections: [],
+    },
+    support: {
+      title: 'How can we help?',
+      intro:
+        'Send us a question, share feedback or report a problem with Lasso RI.',
       sections: [
         {
-          title: 'What to include',
+          title: 'What to include in a report',
           text: 'Describe what you tried, what happened and which device you used. Include your operating system version if possible. Remove personal information from screenshots.',
-        },
-        {
-          title: 'Available contact',
-          text: 'Use the link below to email support@lassori.app. Sending takes place in your email app; this website does not store submissions or promise a response time.',
-        },
-        {
-          title: 'About the app’s data',
-          text: 'The current version uses examples. If an amount or announcement looks outdated, remember that the catalog is not a live financial information service.',
         },
       ],
     },
     privacy: {
       title: 'Privacy, explained.',
       intro:
-        'This page describes the website and the current sample-data app. Reviewed on November 8, 2026.',
+        'This page describes the website and the current sample-data app. Reviewed on December 15, 2026.',
       sections: [
         {
           title: 'When you visit this site',
@@ -306,7 +323,7 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
         },
         {
           title: 'Email contact',
-          text: 'If you write to support@lassori.app, your address and message will be used to handle your request. Do not send passwords, statements or unnecessary financial data.',
+          text: 'If you email the team or support, your address and message will be used to handle your request. Do not send passwords, statements or unnecessary financial data.',
         },
         {
           title: 'When this page changes',

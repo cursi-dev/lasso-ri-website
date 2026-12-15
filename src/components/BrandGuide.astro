@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { brandCopy } from '../content/brand';
-import type { Locale } from '../content/site';
+import { contacts, type Locale } from '../content/site';
 import '../styles/identity.css';
 interface Props {
   locale: Locale;
@@ -240,7 +240,7 @@ const styles = [
       <h2>{t.terms}</h2>
       <p>{t.policy}</p>
       <div class="files">
-        <a href="mailto:team@cursi.dev">team@cursi.dev</a>
+        <a href={`mailto:${contacts.team}`}>{contacts.team}</a>
         <a href={base + 'BRAND_USAGE.md'} download>
           {t.terms} ↓
         </a>
