@@ -22,4 +22,4 @@ System text on Apple platforms and the web. Use the supplied vector lettering fo
 
 **Avoid** — LassoRI
 
-[Brand use](BRAND_USAGE.md) · [team@cursi.dev](mailto:team@cursi.dev)
+[Brand use](BRAND_USAGE.md) · [team@lassori.app](mailto:team@lassori.app)

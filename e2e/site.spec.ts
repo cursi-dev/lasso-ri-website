@@ -5,6 +5,9 @@ for (const path of [
   '/',
   '/en/',
   '/support/',
+  '/en/support/',
+  '/contact/',
+  '/en/contact/',
   '/en/privacy/',
   '/marca/',
   '/en/brand/',
@@ -351,4 +354,44 @@ test('brand files and studio credit follow explicit appearance across languages'
   await expect(page).toHaveURL(/\/en\/brand\/\?theme=dark/);
   await expect(page.locator('#theme-dark')).toBeChecked();
   await expect(page.locator('.identity a[download]')).toHaveCount(11);
+});
+
+test('support and contact pages copy each address without sending a message', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  for (const path of ['/support/', '/en/contact/']) {
+    await page.goto(path);
+    for (const email of ['support@lassori.app', 'team@lassori.app']) {
+      const button = page.locator(`button[data-copy-email="${email}"]`);
+      await button.focus();
+      await page.keyboard.press('Enter');
+      await expect(button).toHaveText(/E-mail copiado|Email copied/);
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+        email,
+      );
+    }
+  }
+});
+
+test('without scripts the support page exposes working links and FAQ', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 812 },
+  });
+  await page.goto('http://127.0.0.1:8787/support/');
+  await expect(page.locator('[data-copy-email]:visible')).toHaveCount(0);
+  await expect(page.locator('main a.button')).toHaveAttribute(
+    'href',
+    'mailto:support@lassori.app',
+  );
+  await expect(
+    page.locator('main a[href="mailto:team@lassori.app"]'),
+  ).toBeVisible();
+  await page.locator('.faq-list summary').first().click();
+  await expect(page.locator('.faq-list p').first()).toBeVisible();
+  await page.close();
 });

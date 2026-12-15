@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactEmail from './ContactEmail.astro';
+import FAQList from './FAQList.astro';
 import {
   articles,
   copy,
-  contactUrl,
+  contacts,
   type Locale,
   type PageKey,
 } from '../content/site';
@@ -15,6 +17,7 @@ interface Props {
 const { locale, page } = Astro.props;
 const article = articles[locale][page];
 const t = copy[locale];
+const channel = page === 'contact' ? 'team' : 'support';
 ---
 
 <BaseLayout
@@ -32,6 +35,16 @@ const t = copy[locale];
       <h1>{article.title}</h1>
       <p class="article-intro">{article.intro}</p>
     </header>
+    {(page === 'support' || page === 'contact') && (
+      <div class="contact-action">
+        <a class="button" href={`mailto:${contacts[channel]}`}>
+          {channel === 'support' ? t.supportAction : t.teamAction}
+          <span aria-hidden="true">↗</span>
+        </a>
+        <ContactEmail {locale} {channel} />
+        <p class="note">{t.contactNote}</p>
+      </div>
+    )}
     <div class="article-body">
       {article.sections.map((section) => (
         <section>
@@ -39,22 +52,39 @@ const t = copy[locale];
           <p>{section.text}</p>
         </section>
       ))}
+      {page === 'support' && (
+        <>
+          <section>
+            <h2>{t.faqLabel}</h2>
+            <FAQList {locale} />
+          </section>
+          <section>
+            <h2>{t.contactTeam}</h2>
+            <p>{t.helpNote}</p>
+            <ContactEmail {locale} channel="team" />
+          </section>
+        </>
+      )}
+      {page === 'contact' && (
+        <section>
+          <h2>{t.appQuestions}</h2>
+          <a href={pagePath(locale, 'support')}>{t.nav[2]}</a>
+          <ContactEmail {locale} channel="support" />
+        </section>
+      )}
       {page === 'terms' && (
         <p>
           <a href={pagePath(locale, 'privacy')}>{t.footerLinks[0]}</a> ·{' '}
           <a href={pagePath(locale, 'brand')}>
             {locale === 'en' ? 'Brand' : 'Marca'}
           </a>{' '}
-          · <a href={contactUrl}>support@lassori.app</a>
+          · <a href={`mailto:${contacts.support}`}>{contacts.support}</a>
         </p>
       )}
     </div>
-    {['support', 'privacy', 'accessibility'].includes(page) && (
+    {['privacy', 'accessibility'].includes(page) && (
       <aside class="contact">
-        <a class="button" href={contactUrl}>
-          {t.contact}
-          <span aria-hidden="true">↗</span>
-        </a>
+        <ContactEmail {locale} channel="support" />
         <p class="note">{t.contactNote}</p>
       </aside>
     )}

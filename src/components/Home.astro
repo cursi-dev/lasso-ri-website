@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQList from './FAQList.astro';
 import SignaturePreview from './SignaturePreview.astro';
 import PlatformArchitecture from './PlatformArchitecture.astro';
 import { copy, type Locale } from '../content/site';
@@ -278,15 +279,8 @@ const h = home[locale];
       </a>
     </div>
   </section>
-  <section class="faq wrap section" aria-labelledby="faq-title">
+  <section class="faq wrap section" id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">{t.faqTitle}</h2>
-    <div class="faq-list">
-      {t.faqs.map(([question, answer]) => (
-        <details>
-          <summary>{question}</summary>
-          <p>{answer}</p>
-        </details>
-      ))}
-    </div>
+    <FAQList locale={locale} />
   </section>
 </BaseLayout>

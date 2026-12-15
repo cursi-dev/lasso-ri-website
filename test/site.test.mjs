@@ -28,7 +28,9 @@ test('each public page has distinct locale routes with trailing slashes', () => 
   const routes = locales.flatMap((locale) =>
     pageKeys.map((page) => pagePath(locale, page)),
   );
-  assert.equal(new Set(routes).size, 16);
+  assert.equal(new Set(routes).size, 18);
+  assert.equal(pagePath('pt-BR', 'contact'), '/contact/');
+  assert.equal(pagePath('en', 'contact'), '/en/contact/');
   assert.equal(pagePath('pt-BR', 'brand'), '/marca/');
   assert.equal(pagePath('en', 'brand'), '/en/brand/');
   assert.equal(pagePath('pt-BR'), '/');

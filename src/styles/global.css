@@ -145,6 +145,8 @@ img {
   font-size: 0.875rem;
   font-weight: 500;
 }
+.desktop-nav a[aria-current='page'],
+.mobile-menu nav a[aria-current='page'],
 .desktop-nav a:hover,
 .language-link:hover {
   color: var(--accent);
@@ -1271,11 +1273,16 @@ details p {
   font-size: 0.9375rem;
   margin-top: 16px;
 }
-.footer-identity small {
-  display: block;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 0.75rem;
+.footer-contacts {
+  display: grid;
+  justify-items: start;
+  margin-top: 12px;
+}
+.footer-contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
 }
 .footer-top nav {
   display: flex;
@@ -1340,6 +1347,9 @@ details p {
 }
 .article-body p {
   color: var(--muted);
+}
+.contact-action {
+  margin-top: 28px;
 }
 .contact {
   border-top: 1px solid var(--line);

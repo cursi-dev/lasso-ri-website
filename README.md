@@ -4,13 +4,13 @@ O Lasso RI organiza informações de relações com investidores de empresas bra
 
 O app é da [cursi.](https://cursi.dev/), estúdio independente fundado por [Patrick Fonseca](https://github.com/patrickfcf), proprietário e desenvolvedor do app.
 
-[Site](https://lassori.app/) · [Marca](https://lassori.app/marca/) · [Suporte](https://lassori.app/support/) · [Privacidade](https://lassori.app/privacy/) · [Termos](https://lassori.app/terms/) · [Licença](LICENSE)
+[Site](https://lassori.app/) · [Marca](https://lassori.app/marca/) · [Suporte](https://lassori.app/support/) · [Contato](https://lassori.app/contact/) · [Privacidade](https://lassori.app/privacy/) · [Termos](https://lassori.app/terms/) · [Licença](LICENSE)
 
 [![CI](https://github.com/cursi-dev/lasso-ri-website/actions/workflows/ci.yml/badge.svg)](https://github.com/cursi-dev/lasso-ri-website/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cursi-dev/lasso-ri-website)](https://github.com/cursi-dev/lasso-ri-website/releases)
 [![Licença proprietária](https://img.shields.io/badge/licen%C3%A7a-propriet%C3%A1ria-lightgrey)](LICENSE)
 
-Português brasileiro em `/`, inglês em `/en/`. Contato pelo e-mail **support@lassori.app**.
+Português brasileiro em `/`, inglês em `/en/`. [Suporte](mailto:support@lassori.app) e [contato geral](mailto:team@lassori.app) seguem o [guia de contatos](docs/contacts.md).
 
 O app está em desenvolvimento e usa dados de exemplo. O site não anuncia dados
 ao vivo, conta, assinatura, sincronização, recomendações ou download público.
