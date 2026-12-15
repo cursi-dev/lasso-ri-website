@@ -26,9 +26,9 @@ Projetos consultados:
 [Platform & AI Ecosystem](https://linear.app/luneta/project/lasso-ri-platform-and-ai-ecosystem-68609d2fecc1)
 e [Apple Apps](https://linear.app/luneta/project/lasso-ri-apple-apps-signature-redesign-2dc05903995f).
 
-Repositórios: [Apple](https://github.com/patrickfcf/lasso-ri),
-[backend](https://github.com/patrickfcf/lasso-ri-backend),
-[MCP](https://github.com/patrickfcf/lasso-ri-mcp).
+Repositórios: [Apple](https://github.com/cursi-dev/lasso-ri),
+[backend](https://github.com/cursi-dev/lasso-ri-backend),
+[MCP](https://github.com/cursi-dev/lasso-ri-mcp).
 
 ## Decisões de escopo
 

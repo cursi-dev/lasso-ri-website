@@ -38,7 +38,7 @@ somente consultados, sem alterações pelo agente. Confirme que a caixa ou alias
 
 GitHub Actions continua validando PRs e `main`, sem credenciais de deploy.
 Desde 2026-11-08, o Worker existente está conectado a
-`patrickfcf/lasso-ri-website` pelo **Cloudflare Workers Builds**. Pushes em `main`
+`cursi-dev/lasso-ri-website` pelo **Cloudflare Workers Builds**. Pushes em `main`
 disparam a publicação de produção em `lassori.app`; previews estão desabilitados.
 Tags e releases do GitHub não são os gatilhos dessa configuração.
 

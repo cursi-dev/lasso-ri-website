@@ -10,7 +10,7 @@ privacidade, domínio, caixa de suporte e estado de indexação. Depois: teste a
 pública, 404, redirects, metadados e headers. Registre revisão e versão de deploy.
 
 O histórico inclui uma branch inicial de bootstrap e releases já publicadas no
-[GitHub](https://github.com/patrickfcf/lasso-ri-website/releases). Não mova nem
+[GitHub](https://github.com/cursi-dev/lasso-ri-website/releases). Não mova nem
 reescreva tags existentes. Os workflows versionados validam push em `main` e PRs;
 não há workflow de publicação acionado por tag. O Workers Builds publica pushes
 em `main` conforme a configuração autorizada em [Deployment](deployment.md).

@@ -6,8 +6,8 @@ O app é da [cursi.](https://cursi.dev/), estúdio independente fundado por [Pat
 
 [Site](https://lassori.app/) · [Marca](https://lassori.app/marca/) · [Suporte](https://lassori.app/support/) · [Privacidade](https://lassori.app/privacy/) · [Termos](https://lassori.app/terms/) · [Licença](LICENSE)
 
-[![CI](https://github.com/patrickfcf/lasso-ri-website/actions/workflows/ci.yml/badge.svg)](https://github.com/patrickfcf/lasso-ri-website/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/patrickfcf/lasso-ri-website)](https://github.com/patrickfcf/lasso-ri-website/releases)
+[![CI](https://github.com/cursi-dev/lasso-ri-website/actions/workflows/ci.yml/badge.svg)](https://github.com/cursi-dev/lasso-ri-website/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/cursi-dev/lasso-ri-website)](https://github.com/cursi-dev/lasso-ri-website/releases)
 [![Licença proprietária](https://img.shields.io/badge/licen%C3%A7a-propriet%C3%A1ria-lightgrey)](LICENSE)
 
 Português brasileiro em `/`, inglês em `/en/`. Contato pelo e-mail **support@lassori.app**.

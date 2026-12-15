@@ -8,12 +8,12 @@ O slogan é **A empresa além da cotação.**, com adaptação inglesa
 
 ## Fonte canônica
 
-[Marca](https://github.com/patrickfcf/lasso-ri/blob/codex/c2-monochrome-design-system/Docs/Ecosystem/Brand.md),
-[sistema e tipografia](https://github.com/patrickfcf/lasso-ri/blob/codex/c2-monochrome-design-system/Docs/Ecosystem/DesignSystem.md),
-[tokens v1.0.0](https://github.com/patrickfcf/lasso-ri/blob/codex/c2-monochrome-design-system/Docs/Ecosystem/DesignTokens.json),
-[arquitetura](https://github.com/patrickfcf/lasso-ri/blob/codex/c2-monochrome-design-system/Docs/PlatformArchitecture.md),
-[ADR-009](https://github.com/patrickfcf/lasso-ri/blob/codex/c2-monochrome-design-system/Docs/adr/ADR-009-C2-Design-and-Governance.md) e
-[governança](https://github.com/patrickfcf/lasso-ri/blob/codex/c2-monochrome-design-system/Docs/Ecosystem/CrossRepoGovernance.md)
+[Marca](https://github.com/cursi-dev/lasso-ri/blob/main/Docs/Ecosystem/Brand.md),
+[sistema e tipografia](https://github.com/cursi-dev/lasso-ri/blob/main/Docs/Ecosystem/DesignSystem.md),
+[tokens v1.0.0](https://github.com/cursi-dev/lasso-ri/blob/main/Docs/Ecosystem/DesignTokens.json),
+[arquitetura](https://github.com/cursi-dev/lasso-ri/blob/main/Docs/PlatformArchitecture.md),
+[ADR-009](https://github.com/cursi-dev/lasso-ri/blob/main/Docs/adr/ADR-009-C2-Design-and-Governance.md) e
+[governança](https://github.com/cursi-dev/lasso-ri/blob/main/Docs/Ecosystem/CrossRepoGovernance.md)
 ficam no repositório Apple existente. Links apontam à branch de revisão canônica;
 retarget para revisão imutável/main após revisão, sem fetch de tokens no build.
 
