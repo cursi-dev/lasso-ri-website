@@ -1,9 +1,9 @@
 # Comparação de padrões e evidências
 
 Inspeção em 2026-09-23. Referência:
-[luneta-website em db3b88f](https://github.com/patrickfcf/luneta-website/tree/db3b88f).
+[luneta-website em db3b88f](https://github.com/cursi-dev/luneta-website/tree/db3b88f).
 Produto consultado sem alterações:
-[lasso-ri em ec184c2](https://github.com/patrickfcf/lasso-ri/tree/ec184c2).
+[lasso-ri em ec184c2](https://github.com/cursi-dev/lasso-ri/tree/ec184c2).
 
 ## Referência observada
 
