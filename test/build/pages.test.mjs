@@ -137,6 +137,18 @@ for (const locale of locales) {
         ? 'A empresa além da cotação.'
         : 'The company beyond the stock price.',
     );
+    const description =
+      locale === 'pt-BR'
+        ? 'O Lasso RI reúne comunicados, proventos e eventos por empresa. A prévia usa dados de exemplo.'
+        : 'Lasso RI brings company filings, dividends and events together. The preview uses sample data.';
+    assert.equal($('.hero-intro').text(), description);
+    for (const selector of [
+      'meta[name="description"]',
+      'meta[property="og:description"]',
+      'meta[name="twitter:description"]',
+    ]) {
+      assert.equal($(selector).attr('content'), description);
+    }
     assert.equal($('.product').length, 6);
     assert.equal($('.product .stage').length, 6);
     assert.equal($('.architecture-channels a').length, 6);

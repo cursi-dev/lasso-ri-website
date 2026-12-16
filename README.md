@@ -1,6 +1,6 @@
 # Lasso RI Website
 
-O Lasso RI organiza informações de relações com investidores de empresas brasileiras. Este repositório mantém o site, o guia de marca e as páginas de suporte e informações legais.
+O Lasso RI reúne comunicados, proventos e eventos por empresa. A prévia usa dados de exemplo. Este repositório mantém o site, o guia de marca e as páginas de suporte e informações legais.
 
 O app é da [cursi.](https://cursi.dev/), estúdio independente fundado por [Patrick Fonseca](https://github.com/patrickfcf), proprietário e desenvolvedor do app.
 
