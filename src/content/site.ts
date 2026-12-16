@@ -20,11 +20,9 @@ export const copy = {
     nav: ['Ecossistema', 'Como construímos', 'Suporte'],
     title: 'Lasso RI | A empresa além da cotação.',
     description:
-      'Plataforma de inteligência de Relações com Investidores. Conheça os apps Apple e a visão para Core, API, MCP e Intelligence. Ecossistema em desenvolvimento.',
+      'O Lasso RI reúne comunicados, proventos e eventos por empresa. A prévia usa dados de exemplo.',
     eyebrow: 'Inteligência de Relações com Investidores',
     headline: 'A empresa além da cotação.',
-    intro:
-      'Comunicados, proventos e próximos eventos. O contexto das empresas que você acompanha, no seu ritmo.',
     cta: 'Conheça o ecossistema',
     secondary: 'Explore a plataforma',
     faqTitle: 'Antes de começar',
@@ -73,11 +71,9 @@ export const copy = {
     nav: ['Ecosystem', 'How we build', 'Support'],
     title: 'Lasso RI | The company beyond the stock price.',
     description:
-      'An investor relations intelligence platform for Brazilian companies. Explore Apple apps and the vision for Core, API, MCP and Intelligence. An ecosystem in development.',
+      'Lasso RI brings company filings, dividends and events together. The preview uses sample data.',
     eyebrow: 'Investor relations intelligence',
     headline: 'The company beyond the stock price.',
-    intro:
-      'Announcements, distributions and upcoming events. The context behind the companies you follow, at your pace.',
     cta: 'Discover the ecosystem',
     secondary: 'Explore the platform',
     faqTitle: 'Before you begin',

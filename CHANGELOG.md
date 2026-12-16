@@ -5,6 +5,9 @@ publicação nem uma versão já distribuída.
 
 ## Unreleased
 
+- A página inicial em português e inglês explica que a prévia usa dados de exemplo.
+  A descrição é a mesma no site, na busca e no compartilhamento.
+
 - Adiciona contato geral em português e inglês, suporte com perguntas frequentes
   e cópia de endereços. Alinha o guia de marca e o ZIP ao contato do Lasso RI.
 
