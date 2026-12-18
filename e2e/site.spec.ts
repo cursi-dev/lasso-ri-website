@@ -353,7 +353,7 @@ test('brand files and studio credit follow explicit appearance across languages'
   await page.locator('[data-language]').click();
   await expect(page).toHaveURL(/\/en\/brand\/\?theme=dark/);
   await expect(page.locator('#theme-dark')).toBeChecked();
-  await expect(page.locator('.identity a[download]')).toHaveCount(11);
+  await expect(page.locator('.identity a[download]')).toHaveCount(17);
 });
 
 test('support and contact pages copy each address without sending a message', async ({

@@ -5,8 +5,11 @@ publicação nem uma versão já distribuída.
 
 ## Unreleased
 
-- Troca o ícone pelo apito com a moeda no cabeçalho, no favicon, no ícone da tela
-  de início e no kit de marca, em português e inglês.
+- Troca o ícone pela prancheta com três barras no cabeçalho, nos favicons claro e
+  escuro, no ícone da tela de início, nas imagens sociais e no kit. Adiciona o
+  manifest com ícones, inclusive um recortável para Android.
+- Refaz a página de marca em português e inglês, com ideia, construção, cores do
+  ícone, área de respiro, tamanhos mínimos e usos errados.
 
 - A página inicial em português e inglês explica que a prévia usa dados de exemplo.
   A descrição é a mesma no site, na busca e no compartilhamento.

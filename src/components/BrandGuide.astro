@@ -9,6 +9,26 @@ interface Props {
 const { locale } = Astro.props;
 const t = brandCopy[locale === 'en' ? 'en' : 'pt'];
 const colors = ['#15171A', '#FFFFFF', '#2463EB', '#8AB4FF', '#101114'];
+const iconColors = [
+  ['edge', '#0B2A1F', '#061812'],
+  ['field', '#3A9C72', '#1E6A4B'],
+  ['clip', '#FFFDF6', '#EFE6D2'],
+  ['last', '#FFDA63', '#F6A21A'],
+] as const;
+const symbols = [
+  ['light', t.light],
+  ['dark', t.dark],
+  ['mono', t.mono],
+  ['white', t.white],
+] as const;
+const wrong = [
+  'no-border',
+  'play',
+  'falling',
+  'candles',
+  'recolor',
+  'stretch',
+] as const;
 const base = '/brand/kit/';
 const styles = [
   ['light', t.light],
@@ -50,6 +70,24 @@ const styles = [
         />
       </div>
     </div>
+    <section>
+      <h2>{t.idea}</h2>
+      <p>{t.ideaText}</p>
+    </section>
+    <section>
+      <h2>{t.build}</h2>
+      <p>{t.buildText}</p>
+      <div class="sheet diagram">
+        <img
+          src={base + 'construction.svg'}
+          alt={t.buildAlt}
+          width="702"
+          height="665"
+          loading="lazy"
+        />
+      </div>
+      <p>{t.platforms}</p>
+    </section>
     <section>
       <h2>{t.logo}</h2>
       <div class="pairs">
@@ -109,22 +147,69 @@ const styles = [
         <a href={base + 'avatar.png'} download>
           {t.avatar} · 256 px ↓
         </a>
-        {[16, 32].map((size) => (
-          <a href={base + 'favicon-' + size + '.png'} download>
-            <img
-              src={base + 'favicon-' + size + '.png'}
-              width={size}
-              height={size}
-              alt=""
-            />
-            &nbsp; Favicon · {size} px ↓
-          </a>
+        {[16, 32].map((size) =>
+          ['', '-dark'].map((mode) => (
+            <a href={base + 'favicon-' + size + mode + '.png'} download>
+              <img
+                src={base + 'favicon-' + size + mode + '.png'}
+                width={size}
+                height={size}
+                alt=""
+              />
+              &nbsp; Favicon · {size} px, {mode ? t.tabDark : t.tabLight} ↓
+            </a>
+          )),
+        )}
+      </div>
+    </section>
+    <section>
+      <h2>{t.symbol}</h2>
+      <p>{t.symbolText}</p>
+      <div class="pairs four">
+        {symbols.map(([variant, label]) => (
+          <figure>
+            <div
+              class={
+                variant === 'dark' || variant === 'white'
+                  ? 'sheet night square'
+                  : 'sheet square'
+              }
+            >
+              <img
+                loading="lazy"
+                src={base + 'symbol-' + variant + '.svg'}
+                alt="Lasso RI"
+              />
+            </div>
+            <figcaption>
+              {label}
+              <a
+                href={base + 'symbol-' + variant + '.svg'}
+                download
+                aria-label={t.symbol + ' · ' + label + ' SVG'}
+              >
+                SVG ↓
+              </a>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </section>
     <section>
       <h2>{t.sizes}</h2>
       <p>{t.spacing}</p>
+      <figure class="space">
+        <div class="sheet diagram">
+          <img
+            src={base + 'clear-space.svg'}
+            alt={t.spaceAlt}
+            width="520"
+            height="520"
+            loading="lazy"
+          />
+        </div>
+        <figcaption>{t.space}</figcaption>
+      </figure>
       <div class="small-sizes">
         <img
           src={base + 'wordmark-light.svg'}
@@ -138,14 +223,38 @@ const styles = [
           width="104"
           alt="Lasso RI"
         />{' '}
-        104 px · <img src={base + 'avatar.png'} width="32" height="32" alt="" />
-        32 px ·{' '}
+        104 px ·{' '}
+        <img
+          class="tiny"
+          src={base + 'avatar.png'}
+          width="29"
+          height="29"
+          alt=""
+        />
+        29 px ·{' '}
         <img src={base + 'favicon-16.png'} width="16" height="16" alt="" />
         16 px
       </div>
     </section>
     <section>
-      <h2>{t.colors}</h2>
+      <h2>{t.iconColors}</h2>
+      <p>{t.iconColorsText}</p>
+      <dl class="tones">
+        {iconColors.map(([part, from, to]) => (
+          <div>
+            <dt>
+              <span class={'tone ' + part} />
+              {t.parts[part]}
+            </dt>
+            <dd>
+              <code>{from}</code> <code>{to}</code>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section>
+      <h2>{t.uiColors}</h2>
       <div class="chips">
         {colors.map((color) => (
           <button
@@ -235,6 +344,23 @@ const styles = [
           <strong class="wrong">LassoRI</strong>
         </p>
       </div>
+    </section>
+    <section>
+      <h2>{t.avoid}</h2>
+      <ul class="wrongs">
+        {wrong.map((key) => (
+          <li>
+            <img
+              src={base + 'misuse-' + key + '.svg'}
+              alt=""
+              width="320"
+              height="320"
+              loading="lazy"
+            />
+            <span>{t.wrong[key]}</span>
+          </li>
+        ))}
+      </ul>
     </section>
     <section class="terms">
       <h2>{t.terms}</h2>

@@ -53,7 +53,7 @@
 
 Consulte os links canônicos em docs/design.md: marca, tokens, tipografia, arquitetura
 e política dos quatro repositórios. Use tokens semânticos; nenhum hex arbitrário.
-Preserve Light/Dark, acessibilidade e o ícone aprovado (apito com moeda). Para cada feature,
+Preserve Light/Dark, acessibilidade e o ícone aprovado (prancheta com três barras). Para cada feature,
 avalie Apple/backend/MCP/website: modelos, contratos, privacidade, documentação e
 mensagem pública. Registre os repositórios sem alteração e o motivo. Coordene
 contratos incompatíveis antes de implementar. Não anuncie recursos indisponíveis.
