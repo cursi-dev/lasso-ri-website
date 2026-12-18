@@ -77,20 +77,26 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
       name="theme-color"
       content={designTokens.tokens.backgroundPrimary.light}
     />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/assets/favicon-light.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/assets/favicon-dark.png"
-      media="(prefers-color-scheme: dark)"
-    />
+    {['', '-16'].map((suffix) => (
+      <>
+        <link
+          rel="icon"
+          type="image/png"
+          sizes={suffix ? '16x16' : '32x32'}
+          href={`/assets/favicon-light${suffix}.png`}
+          media="(prefers-color-scheme: light)"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes={suffix ? '16x16' : '32x32'}
+          href={`/assets/favicon-dark${suffix}.png`}
+          media="(prefers-color-scheme: dark)"
+        />
+      </>
+    ))}
     <link rel="apple-touch-icon" href={touchIcon.src} />
+    <link rel="manifest" href="/site.webmanifest" />
     {!noindex && canonical && (
       <>
         <link rel="canonical" itemprop="url" href={canonical} />

@@ -4,7 +4,10 @@ C2 — Monochrome + Signature Accent é a direção oficial escolhida em 08/11/2
 sucessora da Richmond Ink. A arquitetura da experiência aprovada na PR #23 permanece;
 esta PR migra os fundamentos visuais e a governança, sem duplicar o redesign.
 O slogan é **A empresa além da cotação.**, com adaptação inglesa
-**The company beyond the stock price.** Ícone do apito com a moeda, aprovado em 18/12/2026, em PNG claro e escuro.
+**The company beyond the stock price.** Ícone da prancheta com três barras,
+aprovado em 18/12/2026 e registrado no
+[ADR-011](https://github.com/cursi-dev/lasso-ri/blob/main/Docs/adr/ADR-011-Clipboard-App-Icon.md).
+Os arquivos em `public/assets` e `public/brand/kit` são cópias do repositório Apple.
 
 ## Fonte canônica
 
