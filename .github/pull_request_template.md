@@ -35,7 +35,7 @@ Canonical design/ADR version or source revision:
 ## Verification and design
 
 - [ ] Applicable instructions read; existing work preserved
-- [ ] Canonical C2 semantic tokens, Light/Dark, system typography and original icons preserved
+- [ ] Canonical C2 semantic tokens, Light/Dark, system typography and approved icons preserved
 - [ ] Accessibility, keyboard/Dynamic Type/Reduce Motion checked when applicable
 - [ ] API/data/permission compatibility and architecture decisions reviewed
 - [ ] Documentation, CHANGELOG and actual public availability updated as necessary

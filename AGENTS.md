@@ -7,7 +7,7 @@
 - Use Node 22 e npm com package-lock.json. Leia README e docs/architecture.md.
 - O app usa dados de exemplo. Não invente disponibilidade, métricas, depoimentos,
   preços, feed ao vivo, autenticação ou integrações. Valide afirmações no produto.
-- Preserve o ícone original, fontes de sistema e hierarquia editorial. Use a
+- Preserve o ícone aprovado em 18/12/2026, fontes de sistema e hierarquia editorial. Use a
   C2 — Monochrome + Signature Accent, conforme docs/design.md. Richmond Ink
   (CURSI-105) é histórica. Nunca reintroduza a paleta anterior como alvo ativo.
 
@@ -53,7 +53,7 @@
 
 Consulte os links canônicos em docs/design.md: marca, tokens, tipografia, arquitetura
 e política dos quatro repositórios. Use tokens semânticos; nenhum hex arbitrário.
-Preserve Light/Dark, acessibilidade, mascote e ícones originais. Para cada feature,
+Preserve Light/Dark, acessibilidade e o ícone aprovado (apito com moeda). Para cada feature,
 avalie Apple/backend/MCP/website: modelos, contratos, privacidade, documentação e
 mensagem pública. Registre os repositórios sem alteração e o motivo. Coordene
 contratos incompatíveis antes de implementar. Não anuncie recursos indisponíveis.
