@@ -5,6 +5,9 @@ publicação nem uma versão já distribuída.
 
 ## Unreleased
 
+- Troca o ícone pelo apito com a moeda no cabeçalho, no favicon, no ícone da tela
+  de início e no kit de marca, em português e inglês.
+
 - A página inicial em português e inglês explica que a prévia usa dados de exemplo.
   A descrição é a mesma no site, na busca e no compartilhamento.
 

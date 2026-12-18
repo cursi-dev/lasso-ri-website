@@ -4,7 +4,7 @@ C2 — Monochrome + Signature Accent é a direção oficial escolhida em 08/11/2
 sucessora da Richmond Ink. A arquitetura da experiência aprovada na PR #23 permanece;
 esta PR migra os fundamentos visuais e a governança, sem duplicar o redesign.
 O slogan é **A empresa além da cotação.**, com adaptação inglesa
-**The company beyond the stock price.** Mascote e PNGs Light/Dark originais intactos.
+**The company beyond the stock price.** Ícone do apito com a moeda, aprovado em 18/12/2026, em PNG claro e escuro.
 
 ## Fonte canônica
 
@@ -45,7 +45,7 @@ supersede essas cores e o texto anterior que dizia C1/C2/C3 não aprovados. Não
 histórico de funcionalidades. Figma/HTML anteriores são referências históricas,
 sem alegar atualização/freeze por esta PR. Flighty, Linear, Apple Stocks, Stripe,
 Plaid e Raycast orientam princípios, sem cópia. Os anexos do proprietário reforçam
-neutralidade, clareza financeira e personalidade no mascote.
+neutralidade, clareza financeira e personalidade no ícone.
 
 Gerar imagens OG: `node scripts/generate-social-images.mjs`. O gerador usa o snapshot
 C2. As composições PNG são assets editoriais e não relatórios de QA.

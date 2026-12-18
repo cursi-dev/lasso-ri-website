@@ -1,6 +1,6 @@
 # Lasso RI · Brand guide
 
-The mascot gives a human face to investor relations. Keep the suit and lapel intact. Set the two words on one line, with both letters of RI in capitals. Reserve blue for actions and focus.
+The whistle is the coach’s call: something at the company matters to you. The coin is the dividend. Keep the coin at an angle and add no currency sign. Set the two words on one line, with both letters of RI in capitals. Reserve blue for actions and focus.
 
 ![Header, avatar and signature](applications.png)
 

@@ -24,7 +24,7 @@ export const brandCopy = {
     header: 'Cabeçalho',
     credit: 'Assinatura',
     intro:
-      'O mascote aproxima o leitor das empresas. O nome fica em uma só linha, com RI em maiúsculas. Preto, branco e cinza dão espaço aos dados. O azul indica onde agir.',
+      'O apito avisa quando algo na empresa mexe com você. A moeda é o provento. O nome fica em uma só linha, com RI em maiúsculas. Preto, branco e cinza dão espaço aos dados. O azul indica onde agir.',
     fonts:
       'Use a fonte do sistema para textos e algarismos tabulares para valores. As fontes Apple seguem a licença da plataforma e não integram o kit.',
     spacing:
@@ -57,7 +57,7 @@ export const brandCopy = {
     header: 'Header',
     credit: 'Signature',
     intro:
-      'The mascot puts a face to investor relations. Keep the name on one line with RI in capitals. Black, white and gray give the figures room. Blue marks an action.',
+      'The whistle calls when something at the company matters to you. The coin is the dividend. Keep the name on one line with RI in capitals. Black, white and gray give the figures room. Blue marks an action.',
     fonts:
       'Use system text and tabular figures for amounts. Apple fonts are subject to platform licensing and are not included in the kit.',
     spacing:
