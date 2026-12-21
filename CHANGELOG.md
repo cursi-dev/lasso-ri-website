@@ -5,6 +5,8 @@ publicação nem uma versão já distribuída.
 
 ## Unreleased
 
+- Documenta a revisão de mensagens de suporte e disponibilidade de assinaturas, sem mudanças nas páginas públicas.
+
 - Adota o redesign editorial aprovado: papel creme, verde-floresta, laranja
   queimado, Playfair Display, Inter e JetBrains Mono locais, telas reais do app
   iOS e o mesmo layout em português e inglês.

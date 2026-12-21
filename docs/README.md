@@ -1,5 +1,6 @@
 # Documentação de engenharia
 
+- [Assinaturas](subscriptions.md) e revisão de comunicações de suporte e disponibilidade
 - [Contatos](contacts.md) e manutenção dos canais de suporte e equipe
 - [Arquitetura](architecture.md): limites, rotas, integrações e dados
 - [Descoberta do ecossistema](ecosystem-discovery.md): evidências, decisões e matriz de estágio
