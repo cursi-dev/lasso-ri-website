@@ -7,9 +7,12 @@ const t = copy[Astro.props.locale];
 ---
 
 <div class="faq-list">
-  {t.faqs.map(([question, answer]) => (
+  {t.faqs.map(([question, answer], i) => (
     <details>
-      <summary>{question}</summary>
+      <summary>
+        <span>{question}</span>
+        <span class="q-idx">{String(i + 1).padStart(2, '0')}</span>
+      </summary>
       <p>{answer}</p>
     </details>
   ))}

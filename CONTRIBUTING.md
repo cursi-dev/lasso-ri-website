@@ -19,7 +19,7 @@ alheias ao objetivo só para eliminar diferenças cosméticas.
 
 ## Ecossistema e C2
 
-A empresa além da cotação. A identidade ativa é C2 — Monochrome + Signature Accent;
+A empresa além da cotação. A identidade ativa é a paleta editorial aprovada;
 Richmond Ink é histórica. Consulte [design canônico e tokens](docs/design.md)
 e a governança dos quatro repositórios ali vinculada. Avalie contratos, docs e
 mensagens públicas em Apple/backend/MCP/website; revisão não obriga editar todos.

@@ -16,15 +16,27 @@ export const copy = {
   'pt-BR': {
     language: 'Português',
     otherLanguage: 'English',
+    otherLanguageShort: 'EN',
     skip: 'Ir para o conteúdo',
-    nav: ['Ecossistema', 'Como construímos', 'Suporte'],
+    nav: [
+      'Ecossistema',
+      'Como construímos',
+      'Próximos passos',
+      'Marca',
+      'Suporte',
+    ],
     title: 'Lasso RI | A empresa além da cotação.',
     description:
       'O Lasso RI reúne comunicados, proventos e eventos por empresa. A prévia usa dados de exemplo.',
-    eyebrow: 'Inteligência de Relações com Investidores',
+    eyebrow: 'Relações com Investidores · B3',
     headline: 'A empresa além da cotação.',
     cta: 'Conheça o ecossistema',
     secondary: 'Explore a plataforma',
+    home: 'Início',
+    appearance: 'Aparência',
+    themeSystem: 'Sistema',
+    themeLight: 'Claro',
+    themeDark: 'Escuro',
     faqTitle: 'Antes de começar',
     faqs: [
       [
@@ -44,7 +56,8 @@ export const copy = {
         'Não há login na versão atual. A lista de empresas acompanhadas e a última visita são armazenadas localmente.',
       ],
     ],
-    footer: 'A empresa além da cotação.',
+    footer:
+      'A empresa além da cotação. Comunicados, proventos e eventos de Relações com Investidores para empresas da B3.',
     footerLinks: ['Privacidade', 'Termos', 'Acessibilidade', 'Próximos passos'],
     rights: 'Todos os direitos reservados.',
     back: 'Voltar ao início',
@@ -67,15 +80,21 @@ export const copy = {
   en: {
     language: 'English',
     otherLanguage: 'Português',
+    otherLanguageShort: 'PT',
     skip: 'Skip to content',
-    nav: ['Ecosystem', 'How we build', 'Support'],
+    nav: ['Ecosystem', 'How we build', 'Next steps', 'Brand', 'Support'],
     title: 'Lasso RI | The company beyond the stock price.',
     description:
       'Lasso RI brings company filings, dividends and events together. The preview uses sample data.',
-    eyebrow: 'Investor relations intelligence',
+    eyebrow: 'Investor Relations · B3',
     headline: 'The company beyond the stock price.',
     cta: 'Discover the ecosystem',
     secondary: 'Explore the platform',
+    home: 'Home',
+    appearance: 'Appearance',
+    themeSystem: 'System',
+    themeLight: 'Light',
+    themeDark: 'Dark',
     faqTitle: 'Before you begin',
     faqs: [
       [
@@ -95,7 +114,8 @@ export const copy = {
         'There is no login in the current version. Followed company identifiers and the last visit date are stored locally.',
       ],
     ],
-    footer: 'The company beyond the stock price.',
+    footer:
+      'The company beyond the stock price. Filings, distributions and investor-relations events for B3 companies.',
     footerLinks: ['Privacy', 'Terms', 'Accessibility', 'Next steps'],
     rights: 'All rights reserved.',
     back: 'Back to home',
@@ -143,11 +163,11 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
     privacy: {
       title: 'Privacidade, com clareza.',
       intro:
-        'Esta página descreve o site e a versão atual do app com dados de exemplo. Revisada em 15 de dezembro de 2026.',
+        'Esta página descreve o site e a versão atual do app com dados de exemplo. Revisada em 21 de dezembro de 2026.',
       sections: [
         {
           title: 'Ao visitar este site',
-          text: 'O código do site não inclui analytics, anúncios ou formulários de coleta, não define cookies e não armazena preferências no navegador. Fontes do sistema e imagens locais evitam solicitações a provedores de mídia. A hospedagem na Cloudflare processa dados técnicos de requisição, como endereço IP, para entregar e proteger as páginas. Mecanismos de proteção do provedor podem usar cookies de segurança.',
+          text: 'O código do site não inclui analytics, anúncios ou formulários de coleta, não define cookies e não armazena preferências no navegador. Fontes locais e imagens locais evitam solicitações a provedores de mídia. A hospedagem na Cloudflare processa dados técnicos de requisição, como endereço IP, para entregar e proteger as páginas. Mecanismos de proteção do provedor podem usar cookies de segurança.',
         },
         {
           title: 'No app Lasso RI',
@@ -230,7 +250,7 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
         },
         {
           title: 'A visão do ecossistema',
-          text: 'MCP para clientes de IA compatíveis, Intelligence com monitoramentos e resumos, portal web e webhooks são experiências planejadas. Não há datas, acesso antecipado, planos comerciais ou integrações públicas anunciadas.',
+          text: 'MCP para clientes compatíveis, monitoramentos e resumos com fontes, portal web e webhooks são experiências planejadas. Não há datas, acesso antecipado, planos comerciais ou integrações públicas anunciadas.',
         },
         {
           title: 'Antes de uma distribuição pública',
@@ -256,8 +276,8 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
           text: 'O Core deverá cuidar de ingestão, normalização, deduplicação e proveniência. A API REST/OpenAPI deverá expor dados e serviços com autenticação e permissões próprias. Postgres e Workers são a direção de infraestrutura aprovada, ainda sem serviço provisionado. Não há endpoint público, documentação de API operacional ou emissão de chaves.',
         },
         {
-          title: 'MCP, Intelligence e webhooks',
-          text: 'O MCP será um adapter da API para clientes compatíveis, sem duplicar regras de negócio. Monitores, resumos e webhooks dependerão dos dados oficiais, das permissões e da execução no backend. A demonstração deste site é ilustrativa e não configura ações reais.',
+          title: 'MCP, monitoramento e webhooks',
+          text: 'O MCP será um adapter da API para clientes compatíveis, sem duplicar regras de negócio. Monitores, resumos com fontes e webhooks dependerão dos dados oficiais, das permissões e da execução no backend. A demonstração deste site é ilustrativa e não configura ações reais.',
         },
         {
           title: 'Identidade e dados privados',
@@ -299,11 +319,11 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
     privacy: {
       title: 'Privacy, explained.',
       intro:
-        'This page describes the website and the current sample-data app. Reviewed on December 15, 2026.',
+        'This page describes the website and the current sample-data app. Reviewed on December 21, 2026.',
       sections: [
         {
           title: 'When you visit this site',
-          text: 'The website code includes no analytics, advertising or collection forms, sets no cookies and stores no browser preferences. System fonts and local images avoid requests to media providers. Cloudflare hosting processes technical request data, such as IP addresses, to deliver and protect pages. The provider’s protection mechanisms may use security cookies.',
+          text: 'The website code includes no analytics, advertising or collection forms, sets no cookies and stores no browser preferences. Local fonts and local images avoid requests to media providers. Cloudflare hosting processes technical request data, such as IP addresses, to deliver and protect pages. The provider’s protection mechanisms may use security cookies.',
         },
         {
           title: 'In the Lasso RI app',
@@ -387,7 +407,7 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
         },
         {
           title: 'The ecosystem vision',
-          text: 'MCP for compatible AI clients, Intelligence with monitors and summaries, a web portal and webhooks are planned experiences. No dates, early access, commercial plans or public integrations have been announced.',
+          text: 'MCP for compatible clients, monitors and source-linked summaries, a web portal and webhooks are planned experiences. No dates, early access, commercial plans or public integrations have been announced.',
         },
         {
           title: 'Before public distribution',
@@ -413,8 +433,8 @@ export const articles: Record<Locale, Record<PageKey, Article>> = {
           text: 'Core is intended to handle ingestion, normalization, deduplication and provenance. The REST/OpenAPI API is intended to expose data and services with authentication and permissions. Postgres and Workers are the approved infrastructure direction, with no service provisioned. There is no public endpoint, operational API reference or API key issuance.',
         },
         {
-          title: 'MCP, Intelligence and webhooks',
-          text: 'MCP will be an API adapter for compatible clients, without duplicating business rules. Monitors, summaries and webhooks will depend on official data, permissions and backend execution. This website’s demonstration is illustrative and does not configure real actions.',
+          title: 'MCP, monitoring and webhooks',
+          text: 'MCP will be an API adapter for compatible clients, without duplicating business rules. Monitors, source-linked summaries and webhooks will depend on official data, permissions and backend execution. This website’s demonstration is illustrative and does not configure real actions.',
         },
         {
           title: 'Identity and private data',

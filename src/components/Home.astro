@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQList from './FAQList.astro';
-import SignaturePreview from './SignaturePreview.astro';
+import AppScreens from './AppScreens.astro';
 import PlatformArchitecture from './PlatformArchitecture.astro';
 import { copy, type Locale } from '../content/site';
 import { home } from '../content/home';
@@ -12,275 +12,350 @@ interface Props {
 const { locale } = Astro.props;
 const t = copy[locale];
 const h = home[locale];
+const screenAlt =
+  locale === 'pt-BR'
+    ? {
+        home: 'Tela inicial do Lasso RI no iPhone',
+        company: 'Tela de empresa do Lasso RI no iPhone',
+        document: 'Documento oficial no Lasso RI',
+        payout: 'Detalhe de provento no Lasso RI',
+      }
+    : {
+        home: 'Lasso RI home screen on iPhone',
+        company: 'Lasso RI company screen on iPhone',
+        document: 'Official document in Lasso RI',
+        payout: 'Distribution detail in Lasso RI',
+      };
 ---
 
 <BaseLayout locale={locale} title={t.title} description={t.description}>
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow">{t.eyebrow}</p>
-      <h1 id="hero-title">{t.headline}</h1>
-      <p class="hero-intro">{t.description}</p>
-      <div class="hero-actions">
-        <a class="button" href="#ecosystem">
-          {t.cta}
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="text-link" href="#platform">
-          {t.secondary}
-          <span aria-hidden="true">↓</span>
-        </a>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{h.eyebrow}</p>
+        <h1 class="h1-hero" id="hero-title">
+          {t.headline}
+        </h1>
+        <p class="lead hero-intro">{h.heroLead}</p>
+        <div class="btn-row hero-actions">
+          <a class="btn btn-primary" href="#ecosystem">
+            {t.cta}
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-secondary" href="#platform">
+            {t.secondary}
+          </a>
+        </div>
+        <div class="hero-meta availability-bar">
+          {h.heroMeta.map((item) => (
+            <span>{item}</span>
+          ))}
+        </div>
       </div>
-    </div>
-    <div class="hero-visual">
-      <div class="orbit orbit-one" aria-hidden="true"></div>
-      <div class="orbit orbit-two" aria-hidden="true"></div>
-      <div class="hero-signal">
-        <span class="signal-mark" aria-hidden="true">
-          ✳
-        </span>
-        <span>
-          Lasso RI <b>Core</b>
-        </span>
-        <small>
-          {locale === 'pt-BR' ? 'Visão do ecossistema' : 'Ecosystem vision'}
-        </small>
-      </div>
-      <SignaturePreview locale={locale} compact />
-      <div class="hero-channels">
-        <a href="#apple">
-          <span aria-hidden="true">⌘</span>Apple Apps
-        </a>
-        <a href="#mcp">
-          <span aria-hidden="true">⌁</span>MCP
-        </a>
-        <a href="#intelligence">
-          <span aria-hidden="true">✳</span>Intelligence
-        </a>
-        <a href="#web">
-          <span aria-hidden="true">⊞</span>Web
-        </a>
+      <div
+        class="hero-stage hero-visual"
+        aria-label={
+          locale === 'pt-BR'
+            ? 'Prévia do app Lasso RI para iPhone'
+            : 'Lasso RI iPhone app preview'
+        }
+      >
+        <div class="iphone-frame hero-phone-main compact">
+          <div class="iphone-screen">
+            <AppScreens name="01-home" alt={screenAlt.home} />
+          </div>
+        </div>
+        <div class="iphone-frame hero-phone-back">
+          <div class="iphone-screen">
+            <AppScreens name="02-empresa" alt={screenAlt.company} />
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <div class="availability-bar">
-    <div class="wrap">
-      <p>
-        {locale === 'pt-BR'
-          ? 'Um ecossistema em desenvolvimento.'
-          : 'An ecosystem in development.'}
-      </p>
-      <a href="#evolution">
-        {locale === 'pt-BR'
-          ? 'Conheça o estágio de cada experiência'
-          : 'See where each experience stands'}
-        <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </div>
+
   <section
-    class="wrap section context-section"
+    class="section context-section"
     id="context"
     aria-labelledby="context-title"
   >
-    <div class="section-heading">
-      <h2 id="context-title">{h.contextTitle}</h2>
-      <p>{h.contextIntro}</p>
-    </div>
-    <div class="context-grid">
-      {h.contexts.map(([title, body, trail], i) => (
-        <article class={`context-item context-${i}`}>
-          <div class="context-illustration" aria-hidden="true">
-            {i === 0 ? (
-              <div class="document-stack">
-                <span></span>
-                <span></span>
-                <span>
-                  <b>RI</b>
-                  <i></i>
-                  <i></i>
-                  <i></i>
-                </span>
-              </div>
-            ) : i === 1 ? (
-              <div class="date-composition">
-                <span>12</span>
-                <span>18</span>
-                <span>24</span>
-              </div>
-            ) : (
-              <div class="history-composition">
-                <span>A</span>
-                <i></i>
-                <span>H</span>
-                <i></i>
-                <span>L</span>
-              </div>
-            )}
-          </div>
-          <h3>{title}</h3>
-          <p>{body}</p>
-          <small>{trail}</small>
-        </article>
-      ))}
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-num">
+          <span class="num">01</span>
+          <span>{locale === 'pt-BR' ? 'Contexto' : 'Context'}</span>
+        </div>
+        <h2 class="h2" id="context-title">
+          {h.contextTitle}
+        </h2>
+        <p class="lead">{h.contextIntro}</p>
+      </div>
+      <div class="ledger-grid">
+        {h.contexts.map(([idx, title, body, trail], i) => (
+          <article class:list={['ledger-item', { accent: i === 0 }]}>
+            <div class="ledger-idx">{idx}</div>
+            <h3 class="h3">{title}</h3>
+            <p class="body">{body}</p>
+            <div class="ledger-flow">{trail}</div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
+
   <section
-    class="ecosystem-section section"
+    class="section ecosystem-section"
     id="ecosystem"
     aria-labelledby="ecosystem-title"
   >
     <div class="wrap">
-      <div class="section-heading">
-        <p class="eyebrow">Lasso RI Everywhere</p>
-        <h2 id="ecosystem-title">{h.ecosystemTitle}</h2>
-        <p>{h.ecosystemIntro}</p>
+      <div class="section-head">
+        <div class="sec-num">
+          <span class="num">02</span>
+          <span>{locale === 'pt-BR' ? 'Ecossistema' : 'Ecosystem'}</span>
+        </div>
+        <h2 class="h2" id="ecosystem-title">
+          {h.ecosystemTitle}
+        </h2>
+        <p class="lead">{h.ecosystemIntro}</p>
       </div>
-      <div class="ecosystem-grid">
+      <div class="eco-grid ecosystem-grid">
         {h.products.map((product, i) => (
-          <article class:list={['product', `product-${i}`]} id={product.id}>
-            <div class="product-top">
-              <span class="product-symbol" aria-hidden="true">
+          <article
+            class:list={[
+              'card eco-card product',
+              `product-${i}`,
+              { 'lead-card': i === 0 },
+            ]}
+            id={product.id}
+          >
+            <div class="eco-top product-top">
+              <span class="eco-sym product-symbol" aria-hidden="true">
                 {product.symbol}
               </span>
-              <span class="stage">{product.stage}</span>
+              <span
+                class:list={[
+                  'stage-pill stage',
+                  product.stageTone === 'active'
+                    ? 'stage-active'
+                    : product.stageTone === 'highlight'
+                      ? 'stage-highlight'
+                      : 'stage-planned',
+                ]}
+              >
+                {product.stage}
+              </span>
             </div>
-            <h3>{product.name}</h3>
-            <p class="product-description">{product.description}</p>
-            <p class="product-detail">{product.detail}</p>
-            {i === 0 ? (
-              <a class="text-link" href="#signature">
-                {locale === 'pt-BR'
-                  ? 'Conheça Lasso Signature'
-                  : 'Explore Lasso Signature'}
-                <span aria-hidden="true">↗</span>
-              </a>
-            ) : i === 2 ? (
-              <a class="text-link" href="#intelligence">
-                {locale === 'pt-BR'
-                  ? 'Explore o conceito'
-                  : 'Explore the concept'}
-                <span aria-hidden="true">↗</span>
-              </a>
-            ) : null}
+            <div class="eco-name">{product.name}</div>
+            <h3 class="eco-title">{product.description}</h3>
+            <p class="eco-detail product-detail">{product.detail}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
+
   <section
-    class="wrap section intelligence-section"
-    id="intelligence"
-    aria-labelledby="intelligence-title"
-  >
-    <div class="section-heading">
-      <p class="eyebrow">Lasso RI Intelligence</p>
-      <h2 id="intelligence-title">{h.intelligenceTitle}</h2>
-      <p>{h.intelligenceIntro}</p>
-    </div>
-    <div class="intelligence-demo">
-      <div class="demo-topline">
-        <span class="demo-tag">{h.demoLabel}</span>
-        <span aria-hidden="true">✳</span>
-      </div>
-      <blockquote>{h.request}</blockquote>
-      <ol class="intelligence-flow">
-        {h.flow.map(([title, body]) => (
-          <li>
-            <span class="flow-point" aria-hidden="true"></span>
-            <strong>{title}</strong>
-            <p>{body}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="summary-example">
-        <span class="summary-symbol" aria-hidden="true">
-          ↳
-        </span>
-        <div>
-          <h3>{h.responseTitle}</h3>
-          <p>{h.response}</p>
-        </div>
-      </div>
-      <p class="demo-disclaimer">{h.demoNote}</p>
-    </div>
-  </section>
-  <section
-    class="signature-section section"
-    id="app"
+    class="band-section signature-section"
+    id="signature"
     aria-labelledby="signature-title"
   >
-    <div class="wrap signature-layout" id="signature">
+    <div class="wrap band-grid signature-layout" id="app">
       <div class="signature-copy">
-        <p class="eyebrow">Lasso Signature</p>
-        <h2 id="signature-title">{h.signatureTitle}</h2>
-        <p class="section-intro">{h.signatureIntro}</p>
-        <div class="signature-features">
-          {h.signatureFeatures.map(([title, body]) => (
-            <div>
-              <h3>{title}</h3>
+        <div class="sec-num">
+          <span class="num">03</span>
+          <span>{h.signatureLabel}</span>
+        </div>
+        <h2 class="h2" id="signature-title">
+          {h.signatureTitle}
+        </h2>
+        <p class="lead">{h.signatureIntro}</p>
+        <div class="band-pillars signature-features">
+          {h.signatureFeatures.map(([title, body], i) => (
+            <div class="band-pillar">
+              <h3>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                {title}
+              </h3>
               <p>{body}</p>
             </div>
           ))}
         </div>
-        <p class="note">
-          {locale === 'pt-BR'
-            ? 'Interface conceitual baseada na direção C aprovada. O visual não representa uma versão distribuída.'
-            : 'Concept interface based on the approved C direction. This visual does not represent a distributed release.'}
-        </p>
       </div>
-      <div class="signature-stage">
-        <span class="signature-watermark" aria-hidden="true">
-          RI
-        </span>
-        <SignaturePreview locale={locale} />
+      <div
+        class="band-trio signature-stage"
+        aria-label={
+          locale === 'pt-BR'
+            ? 'Telas aprovadas do app Lasso RI'
+            : 'Approved Lasso RI app screens'
+        }
+      >
+        <div class="band-phone-wrap">
+          <div class="band-phone">
+            <div class="iphone-screen">
+              <AppScreens name="01-home" alt={screenAlt.home} />
+            </div>
+          </div>
+          <span class="band-caption">{h.signatureCaptions[0]}</span>
+        </div>
+        <div class="band-phone-wrap offset">
+          <div class="band-phone">
+            <div class="iphone-screen">
+              <AppScreens name="03-documento" alt={screenAlt.document} />
+            </div>
+          </div>
+          <span class="band-caption">{h.signatureCaptions[1]}</span>
+        </div>
+        <div class="band-phone-wrap">
+          <div class="band-phone">
+            <div class="iphone-screen">
+              <AppScreens name="05-provento" alt={screenAlt.payout} />
+            </div>
+          </div>
+          <span class="band-caption">{h.signatureCaptions[2]}</span>
+        </div>
       </div>
     </div>
   </section>
+
   <section
-    class="wrap section platform-section"
+    class="section intelligence-section"
+    id="intelligence"
+    aria-labelledby="intelligence-title"
+  >
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-num">
+          <span class="num">04</span>
+          <span>{h.provenanceLabel}</span>
+        </div>
+        <h2 class="h2" id="intelligence-title">
+          {h.intelligenceTitle}
+        </h2>
+        <p class="lead">{h.intelligenceIntro}</p>
+      </div>
+      <div class="card flow-panel intelligence-demo">
+        <div class="flow-eyebrow demo-topline">
+          <span class="stage-pill stage-highlight">{h.demoLabel}</span>
+          <span class="small mono">{h.demoFlow}</span>
+        </div>
+        <p class="flow-quote">
+          {locale === 'pt-BR' ? (
+            <>
+              “Monitore <span class="ticker">TAEE11</span> e{' '}
+              <span class="ticker">BBAS3</span>. Quero acompanhar novos fatos
+              relevantes e dividendos anunciados.”
+            </>
+          ) : (
+            <>
+              “Monitor <span class="ticker">TAEE11</span> and{' '}
+              <span class="ticker">BBAS3</span>. I want to follow new material
+              facts and dividend announcements.”
+            </>
+          )}
+        </p>
+        <ol class="flow-steps intelligence-flow">
+          {h.flow.map(([title, body], i) => (
+            <li class="flow-step">
+              <div class="flow-step-n">
+                {locale === 'pt-BR' ? 'ETAPA' : 'STEP'}{' '}
+                {String(i + 1).padStart(2, '0')}
+              </div>
+              <h4>{title}</h4>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="flow-summary summary-example">
+          <h4>{h.responseTitle}</h4>
+          <p>{h.response}</p>
+        </div>
+        <p class="small demo-disclaimer">{h.demoNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="section platform-section"
     id="platform"
     aria-labelledby="platform-title"
   >
-    <div class="section-heading">
-      <p class="eyebrow">
-        {locale === 'pt-BR' ? 'Feito como plataforma' : 'Built as a platform'}
-      </p>
-      <h2 id="platform-title">{h.architectureTitle}</h2>
-      <p>{h.architectureIntro}</p>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-num">
+          <span class="num">05</span>
+          <span>{h.architectureLabel}</span>
+        </div>
+        <h2 class="h2" id="platform-title">
+          {h.architectureTitle}
+        </h2>
+        <p class="lead">{h.architectureIntro}</p>
+      </div>
+      <PlatformArchitecture locale={locale} />
     </div>
-    <PlatformArchitecture locale={locale} />
-    <a class="text-link" href={pagePath(locale, 'how-we-build')}>
-      {h.engineering}
-      <span aria-hidden="true">↗</span>
-    </a>
   </section>
+
   <section
-    class="evolution-section section"
+    class="section evolution-section"
     id="evolution"
     aria-labelledby="evolution-title"
   >
     <div class="wrap">
-      <div class="section-heading">
-        <h2 id="evolution-title">{h.evolutionTitle}</h2>
-        <p>{h.evolutionIntro}</p>
+      <div class="section-head">
+        <div class="sec-num">
+          <span class="num">06</span>
+          <span>{locale === 'pt-BR' ? 'Evolução' : 'Progress'}</span>
+        </div>
+        <h2 class="h2" id="evolution-title">
+          {h.evolutionTitle}
+        </h2>
+        <p class="lead">{h.evolutionIntro}</p>
       </div>
-      <div class="evolution-grid">
-        {h.evolution.map(([label, title, body]) => (
-          <article>
-            <p class="evolution-label">{label}</p>
-            <h3>{title}</h3>
-            <p>{body}</p>
+      <div class="evo-grid evolution-grid">
+        {h.evolution.map(([label, title, body], i) => (
+          <article class:list={['card evo-card', { current: i === 0 }]}>
+            <span
+              class:list={[
+                'stage-pill',
+                i === 0 ? 'stage-active' : 'stage-planned',
+              ]}
+            >
+              {label}
+            </span>
+            <h3 class="h3">{title}</h3>
+            <p class="body">{body}</p>
           </article>
         ))}
       </div>
-      <a class="text-link" href={pagePath(locale, 'roadmap')}>
-        {h.roadmap}
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={pagePath(locale, 'roadmap')}>
+          {h.roadmap}
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-secondary" href={pagePath(locale, 'how-we-build')}>
+          {h.engineering}
+        </a>
+      </div>
     </div>
   </section>
-  <section class="faq wrap section" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">{t.faqTitle}</h2>
-    <FAQList locale={locale} />
+
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="sec-num">
+          <span class="num">07</span>
+          <span>
+            {locale === 'pt-BR'
+              ? 'Perguntas frequentes'
+              : 'Frequently asked questions'}
+          </span>
+        </div>
+        <h2 class="h2" id="faq-title">
+          {t.faqTitle}
+        </h2>
+        <p class="body">{h.faqIntro}</p>
+      </div>
+      <FAQList locale={locale} />
+    </div>
   </section>
 </BaseLayout>

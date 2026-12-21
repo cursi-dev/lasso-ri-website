@@ -23,11 +23,14 @@ export const brandCopy = {
     sizes: 'Tamanhos e margens',
     header: 'Cabeçalho',
     credit: 'Assinatura',
+    eyebrow: 'Identidade Visual · Guia da Marca',
+    title: 'Marca Lasso RI.',
     intro:
-      'A prancheta é do treinador, e a jogada já está pronta: proventos que crescem. O nome fica em uma só linha, com RI em maiúsculas. Preto, branco e cinza dão espaço aos dados. O azul indica onde agir.',
+      'A prancheta é do treinador, e a jogada já está pronta: proventos que crescem. O nome fica em uma só linha, com RI em maiúsculas. Creme, verde-floresta e laranja queimado dão calma editorial à leitura dos dados.',
     idea: 'A ideia',
+    ideaTitle: 'A prancheta de proventos.',
     ideaText:
-      'O Lasso RI é o seu coach de dividendos. O ícone inteiro é a prancheta: a presilha no alto, o campo no fundo e, no lugar da jogada, três barras que sobem. Não há sinais de compra e venda, porque o app acompanha a empresa, não a cotação.',
+      'O ícone inteiro é a prancheta: a presilha no alto, o campo no fundo e, no lugar da jogada, três barras que sobem. Não há sinais de compra e venda, porque o app acompanha a empresa, não a cotação.',
     build: 'Construção',
     buildText:
       'Quatro elementos: borda, campo, presilha e três barras. Em 1024 px, a borda tem 88 px e a presilha tem 520 px. As barras nascem na base do campo, e a última é sempre a mais alta e a dourada. As linhas do campo são discretas e podem sumir em tamanhos pequenos.',
@@ -36,12 +39,14 @@ export const brandCopy = {
     platforms:
       'No Apple Watch, o campo é redondo, para a presilha caber inteira no círculo. Na Apple TV, presilha, barras e fundo são camadas separadas.',
     symbol: 'Símbolo',
-    symbolText: 'O desenho sem fundo, para impressão e espaços reduzidos.',
+    symbolText:
+      'Use sempre os arquivos oficiais do kit. O símbolo sem fundo atende impressão e espaços reduzidos.',
+    versionsTitle: 'Versões oficiais para fundo claro e escuro.',
     tabLight: 'aba clara',
     tabDark: 'aba escura',
     iconColors: 'Cores do ícone',
     iconColorsText:
-      'Verde, creme e dourado ficam no ícone. A interface usa preto, branco, cinza e azul.',
+      'Verde, creme e dourado ficam no ícone. A interface usa papel creme, verde-floresta e laranja queimado.',
     parts: {
       edge: 'Borda',
       field: 'Campo',
@@ -49,24 +54,35 @@ export const brandCopy = {
       last: 'Última barra',
     },
     uiColors: 'Cores da interface',
+    paletteTitle: 'Paleta editorial da interface e do ícone.',
+    paletteLead:
+      'A interface adota o mesmo sistema cromático aprovado do app iOS — papel creme, verde-floresta e laranja queimado no modo claro; grafite-floresta e verde elevado no modo escuro.',
+    lightMode: 'Interface · Modo Claro',
+    darkMode: 'Interface · Modo Escuro',
+    typeTitle: 'Editorial nos títulos, precisão nos números.',
+    typeLead:
+      'Três famílias trabalham juntas para separar voz editorial, leitura contínua e metadados financeiros com algarismos tabulares.',
     space: 'Área de respiro',
     spaceAlt:
       'Ícone com uma margem livre de um quarto da largura em cada lado.',
     avoid: 'Evite no ícone',
+    avoidTitle: 'Preservar proporções e significado.',
     wrong: {
       'no-border': 'Retirar a borda. Vira um gráfico.',
       play: 'Colocar X, O ou setas.',
       falling: 'Inverter a ordem das barras.',
       candles: 'Usar velas ou sinais de compra e venda.',
-      recolor: 'Trocar as cores.',
+      recolor: 'Trocar as cores oficiais.',
       stretch: 'Esticar ou aplicar efeitos.',
     },
     fonts:
-      'Use a fonte do sistema para textos e algarismos tabulares para valores. As fontes Apple seguem a licença da plataforma e não integram o kit.',
+      'Playfair Display nos títulos, Inter no texto e JetBrains Mono nos tickers, datas e valores tabulares. As fontes são servidas localmente.',
     spacing:
       'Reserve metade da altura do nome em cada lado e um quarto da largura do ícone ao redor dele. Use o nome a partir de 104 px de largura e o ícone a partir de 29 px. Entre 16 e 32 px, use os favicons, que têm desenho próprio.',
     policy:
       'Ao citar o app da cursi. em reportagens e resenhas, use os arquivos oficiais. Preserve cores e proporções. Evite filtros, distorções ou qualquer sugestão de parceria ou endosso. Para outros usos, peça autorização.',
+    request: 'Solicitar autorização',
+    kit: 'Baixar kit (.zip)',
   },
   en: {
     brand: 'Brand',
@@ -92,9 +108,12 @@ export const brandCopy = {
     sizes: 'Size and clear space',
     header: 'Header',
     credit: 'Signature',
+    eyebrow: 'Visual identity · Brand guide',
+    title: 'Lasso RI brand.',
     intro:
-      'The clipboard is the coach’s, and the play is already drawn: dividends that grow. Keep the name on one line with RI in capitals. Black, white and gray give the figures room. Blue marks an action.',
+      'The clipboard is the coach’s, and the play is already drawn: dividends that grow. Keep the name on one line with RI in capitals. Cream, forest green and burnt orange give the figures a calm editorial setting.',
     idea: 'The idea',
+    ideaTitle: 'The dividend clipboard.',
     ideaText:
       'Lasso RI is your dividend coach. The whole icon is the clipboard: the clip on top, the pitch behind it and, where the play would be, three rising bars. There are no buy or sell signals, because the app follows the company, not the stock price.',
     build: 'Construction',
@@ -105,12 +124,14 @@ export const brandCopy = {
     platforms:
       'On Apple Watch the field is round, so the whole clip fits inside the circle. On Apple TV the clip, bars and background are separate layers.',
     symbol: 'Symbol',
-    symbolText: 'The drawing without a background, for print and tight spaces.',
+    symbolText:
+      'Always use the official kit files. The symbol without a background serves print and tight spaces.',
+    versionsTitle: 'Official versions for light and dark backgrounds.',
     tabLight: 'light tab',
     tabDark: 'dark tab',
     iconColors: 'Icon colors',
     iconColorsText:
-      'Green, cream and gold stay in the icon. The interface uses black, white, gray and blue.',
+      'Green, cream and gold stay in the icon. The interface uses cream paper, forest green and burnt orange.',
     parts: {
       edge: 'Edge',
       field: 'Field',
@@ -118,22 +139,33 @@ export const brandCopy = {
       last: 'Last bar',
     },
     uiColors: 'Interface colors',
+    paletteTitle: 'Editorial palette for the interface and the icon.',
+    paletteLead:
+      'The interface uses the same approved iOS color system — cream paper, forest green and burnt orange in light mode; forest graphite and elevated green in dark mode.',
+    lightMode: 'Interface · Light mode',
+    darkMode: 'Interface · Dark mode',
+    typeTitle: 'Editorial titles, precise figures.',
+    typeLead:
+      'Three families work together to separate editorial voice, continuous reading and financial metadata with tabular figures.',
     space: 'Clear space',
     spaceAlt: 'Icon with a margin of a quarter of its width on each side.',
     avoid: 'Avoid in the icon',
+    avoidTitle: 'Keep proportions and meaning.',
     wrong: {
       'no-border': 'Removing the edge. It becomes a chart.',
       play: 'Adding X, O or arrows.',
       falling: 'Reversing the bars.',
       candles: 'Using candlesticks or trading signals.',
-      recolor: 'Changing the colors.',
+      recolor: 'Changing the official colors.',
       stretch: 'Stretching or adding effects.',
     },
     fonts:
-      'Use system text and tabular figures for amounts. Apple fonts are subject to platform licensing and are not included in the kit.',
+      'Playfair Display for titles, Inter for text and JetBrains Mono for tickers, dates and tabular amounts. The fonts are served locally.',
     spacing:
       'Leave half the name’s height around the wordmark and a quarter of the icon’s width around the icon. Use the name at 104 px wide or more and the icon at 29 px or more. Between 16 and 32 px, use the favicons, which are drawn for those sizes.',
     policy:
       'Use these files in editorial coverage and reviews of the app by cursi. Keep the original colors and proportions. Avoid filters, stretching and any suggestion of affiliation or endorsement. Ask permission for other uses.',
+    request: 'Request permission',
+    kit: 'Download kit (.zip)',
   },
 } as const;

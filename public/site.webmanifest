@@ -3,8 +3,8 @@
   "short_name": "Lasso RI",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#FFFFFF",
-  "theme_color": "#0B2A1F",
+  "background_color": "#F5F2EB",
+  "theme_color": "#193F2E",
   "icons": [
     {
       "src": "/assets/icon-192.png",

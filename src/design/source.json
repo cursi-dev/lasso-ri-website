@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "repository": "cursi-dev/lasso-ri",
-  "source": "Docs/Ecosystem/DesignTokens.json",
-  "revision": "5052826",
-  "sha256": "f2f521d26b0afc9b2c1111a6599566e4ba6975d7c4706b26f26345b014097efd"
+  "version": "2.0.0",
+  "repository": "cursi-dev/lasso-ri-website",
+  "source": "src/design/tokens.json",
+  "revision": "editorial-2026-12-21",
+  "sha256": "1a5fc5512ff9948177af775139ae1d7a9d0a45be7184d4891e8ccbca1c975bb3"
 }

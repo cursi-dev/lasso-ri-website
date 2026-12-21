@@ -10,7 +10,9 @@ const email = contacts[channel];
 ---
 
 <div class="contact-email">
-  <a href={`mailto:${email}`}>{email}</a>
+  <a class="email-address" href={`mailto:${email}`}>
+    {email}
+  </a>
   <button
     type="button"
     hidden
@@ -19,18 +21,6 @@ const email = contacts[channel];
     data-failed={t.copyFailed}
     aria-label={`${t.copyEmail} (${email})`}
   >
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-    >
-      <rect x="7" y="7" width="11" height="11" rx="2" />
-      <path d="M4 13a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2" />
-    </svg>
     <span role="status">{t.copyEmail}</span>
   </button>
 </div>
@@ -60,38 +50,3 @@ const email = contacts[channel];
     });
   }
 </script>
-
-<style>
-  .contact-email {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 16px;
-    margin-block: 8px;
-  }
-  a,
-  button:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    max-width: 100%;
-  }
-  button {
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-    gap: 6px;
-    text-align: left;
-    color: var(--muted);
-    background: none;
-    border: 0;
-    cursor: pointer;
-    padding: 0;
-  }
-  button:hover {
-    color: var(--accent);
-  }
-  svg {
-    flex: none;
-  }
-</style>

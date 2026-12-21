@@ -18,6 +18,75 @@ const { locale, page } = Astro.props;
 const article = articles[locale][page];
 const t = copy[locale];
 const channel = page === 'contact' ? 'team' : 'support';
+const pt = locale === 'pt-BR';
+const eyebrows: Record<PageKey, string> = pt
+  ? {
+      'how-we-build': 'Engenharia · Arquitetura e Qualidade',
+      roadmap: 'Roadmap · Evolução Transparente',
+      support: 'Atendimento · App e Site',
+      contact: 'Equipe · Parcerias e Imprensa',
+      privacy: 'Legal · Transparência de Dados',
+      terms: 'Legal · Escopo do Projeto',
+      accessibility: 'Inclusão · Leitura e Navegação',
+    }
+  : {
+      'how-we-build': 'Engineering · Architecture and quality',
+      roadmap: 'Roadmap · Transparent progress',
+      support: 'Support · App and website',
+      contact: 'Team · Partnerships and press',
+      privacy: 'Legal · Data transparency',
+      terms: 'Legal · Project scope',
+      accessibility: 'Inclusion · Reading and navigation',
+    };
+const references: Record<PageKey, string> = pt
+  ? {
+      'how-we-build':
+        'Stack atual do site: Astro 7.5.1 estático na Cloudflare. App Apple em SwiftUI com dados de exemplo.',
+      roadmap:
+        'Estágio atual: fundação do website institucional e base SwiftUI com dados de exemplo.',
+      support: 'Canal oficial: support@lassori.app',
+      contact: 'Canal da equipe: team@lassori.app',
+      privacy:
+        'Revisada em 21/12/2026 · Sem analytics, sem cookies de rastreamento, sem login.',
+      terms: 'Escopo atual do projeto, sem disponibilidade pública anunciada.',
+      accessibility:
+        'Declaração de acessibilidade do site, sem certificação de conformidade.',
+    }
+  : {
+      'how-we-build':
+        'Current website stack: static Astro 7.5.1 on Cloudflare. Apple app in SwiftUI with sample data.',
+      roadmap:
+        'Current stage: institutional website foundation and a SwiftUI base with sample data.',
+      support: 'Official channel: support@lassori.app',
+      contact: 'Team channel: team@lassori.app',
+      privacy:
+        'Reviewed on 21/12/2026 · No analytics, no tracking cookies, no login.',
+      terms: 'Current project scope, with no announced public availability.',
+      accessibility:
+        'Website accessibility statement, not a certification of compliance.',
+    };
+const callouts: Partial<Record<PageKey, { title: string; text: string }>> = pt
+  ? {
+      'how-we-build': {
+        title: 'ARQUITETURA EM EVOLUÇÃO',
+        text: 'Fontes autorizadas → Core (Postgres) → API (REST/OpenAPI) → Apple Apps, Portal Web, MCP e Webhooks. Os serviços de backend ainda não estão provisionados.',
+      },
+      roadmap: {
+        title: 'SEM DATAS OU PROMESSAS',
+        text: 'Cada nova etapa depende de fontes verificadas, direitos de uso, contratos claros e validação antes de qualquer distribuição pública.',
+      },
+    }
+  : {
+      'how-we-build': {
+        title: 'ARCHITECTURE IN PROGRESS',
+        text: 'Authorized sources → Core (Postgres) → API (REST/OpenAPI) → Apple Apps, Web Portal, MCP and Webhooks. Backend services are not provisioned yet.',
+      },
+      roadmap: {
+        title: 'NO DATES OR PROMISES',
+        text: 'Each new stage depends on verified sources, usage rights, clear contracts and validation before any public distribution.',
+      },
+    };
+const isContact = page === 'support' || page === 'contact';
 ---
 
 <BaseLayout
@@ -26,67 +95,198 @@ const channel = page === 'contact' ? 'team' : 'support';
   description={article.intro}
   page={page}
 >
-  <article class="article wrap">
-    <a class="back-link" href={pagePath(locale)}>
-      <span aria-hidden="true">← </span>
-      {t.back}
-    </a>
-    <header>
-      <h1>{article.title}</h1>
-      <p class="article-intro">{article.intro}</p>
-    </header>
-    {(page === 'support' || page === 'contact') && (
-      <div class="contact-action">
-        <a class="button" href={`mailto:${contacts[channel]}`}>
-          {channel === 'support' ? t.supportAction : t.teamAction}
-          <span aria-hidden="true">↗</span>
-        </a>
-        <ContactEmail {locale} {channel} />
-        <p class="note">{t.contactNote}</p>
-      </div>
-    )}
-    <div class="article-body">
-      {article.sections.map((section) => (
-        <section>
-          <h2>{section.title}</h2>
-          <p>{section.text}</p>
-        </section>
-      ))}
-      {page === 'support' && (
-        <>
-          <section>
-            <h2>{t.faqLabel}</h2>
-            <FAQList {locale} />
-          </section>
-          <section>
-            <h2>{t.contactTeam}</h2>
-            <p>{t.helpNote}</p>
-            <ContactEmail {locale} channel="team" />
-          </section>
-        </>
-      )}
-      {page === 'contact' && (
-        <section>
-          <h2>{t.appQuestions}</h2>
-          <a href={pagePath(locale, 'support')}>{t.nav[2]}</a>
-          <ContactEmail {locale} channel="support" />
-        </section>
-      )}
-      {page === 'terms' && (
-        <p>
-          <a href={pagePath(locale, 'privacy')}>{t.footerLinks[0]}</a> ·{' '}
-          <a href={pagePath(locale, 'brand')}>
-            {locale === 'en' ? 'Brand' : 'Marca'}
-          </a>{' '}
-          · <a href={`mailto:${contacts.support}`}>{contacts.support}</a>
-        </p>
-      )}
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label={pt ? 'Caminho' : 'Breadcrumb'}>
+        <a href={pagePath(locale)}>{t.home}</a>
+        <span aria-hidden="true">/</span>
+        <span>
+          {page === 'how-we-build'
+            ? t.nav[1]
+            : page === 'roadmap'
+              ? t.nav[2]
+              : page === 'support'
+                ? t.nav[4]
+                : page === 'contact'
+                  ? t.contact
+                  : page === 'privacy'
+                    ? t.footerLinks[0]
+                    : page === 'terms'
+                      ? t.footerLinks[1]
+                      : t.footerLinks[2]}
+        </span>
+      </nav>
+      <p class="eyebrow">{eyebrows[page]}</p>
+      <h1 class="h1-page">{article.title}</h1>
+      <p class="lead">{article.intro}</p>
     </div>
-    {['privacy', 'accessibility'].includes(page) && (
-      <aside class="contact">
-        <ContactEmail {locale} channel="support" />
-        <p class="note">{t.contactNote}</p>
+  </section>
+
+  {isContact ? (
+    <section class="wrap contact-grid">
+      <div class="card email-card">
+        <span class="stage-pill stage-active">
+          {page === 'support'
+            ? pt
+              ? 'Canal oficial de suporte'
+              : 'Official support channel'
+            : pt
+              ? 'Equipe Lasso RI'
+              : 'Lasso RI team'}
+        </span>
+        <ContactEmail {locale} {channel} />
+        <p class="body">{t.contactNote}</p>
+        <div class="btn-row">
+          <a
+            class="btn btn-primary button"
+            href={`mailto:${contacts[channel]}`}
+          >
+            {channel === 'support' ? t.supportAction : t.teamAction}
+          </a>
+        </div>
+        {page === 'support' && (
+          <p class="small">
+            {pt
+              ? 'Para parcerias, imprensa e uso da marca, escreva para a equipe em '
+              : 'For partnerships, press and brand use, email the team at '}
+            <a href={pagePath(locale, 'contact')}>
+              {pt ? 'Contato geral' : 'General inquiries'} ({contacts.team})
+            </a>
+            .
+          </p>
+        )}
+      </div>
+      <div class="card email-card">
+        {page === 'support' ? (
+          <>
+            <p class="eyebrow">{pt ? 'Relato objetivo' : 'A clear report'}</p>
+            <h2 class="h3">{article.sections[0]?.title}</h2>
+            <p class="body">{article.sections[0]?.text}</p>
+            <ul class="checklist">
+              {(pt
+                ? [
+                    'Página ou tela do app onde ocorreu o comportamento',
+                    'Modelo do dispositivo (ex.: iPhone, iPad, Mac) e versão do sistema',
+                    'Passos curtos para reproduzir a situação',
+                    'Capturas de tela sem dados sensíveis, se ajudar',
+                  ]
+                : [
+                    'The page or app screen where the behavior occurred',
+                    'Device model (for example iPhone, iPad, Mac) and system version',
+                    'Short steps to reproduce the situation',
+                    'Screenshots without sensitive data, if they help',
+                  ]
+              ).map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <p class="small">
+              <a href={`${pagePath(locale)}#faq`}>
+                {pt
+                  ? 'Ver perguntas frequentes →'
+                  : 'See frequently asked questions →'}
+              </a>
+            </p>
+            <h2 class="h3">{t.faqLabel}</h2>
+            <FAQList {locale} />
+            <h2 class="h3">{t.contactTeam}</h2>
+            <p class="body">{t.helpNote}</p>
+            <ContactEmail {locale} channel="team" />
+          </>
+        ) : (
+          <>
+            <p class="eyebrow">{pt ? 'Atalhos úteis' : 'Useful shortcuts'}</p>
+            <h2 class="h3">
+              {pt ? 'Outros canais e recursos' : 'Other channels and resources'}
+            </h2>
+            <p class="body">
+              {pt
+                ? 'O Lasso RI é um app da cursi., estúdio independente de Patrick Fonseca.'
+                : 'Lasso RI is an app by cursi., the independent studio of Patrick Fonseca.'}
+            </p>
+            <ul class="checklist">
+              <li>
+                <strong>{t.appQuestions}</strong>{' '}
+                <a href={pagePath(locale, 'support')}>
+                  {t.nav[4]} ({contacts.support})
+                </a>
+              </li>
+              <li>
+                <a href={pagePath(locale, 'brand')}>
+                  {pt ? 'Guia da Marca' : 'Brand guide'}
+                </a>
+              </li>
+              <li>
+                <a href={pagePath(locale, 'roadmap')}>{t.footerLinks[3]}</a>
+              </li>
+            </ul>
+            <ContactEmail {locale} channel="support" />
+          </>
+        )}
+      </div>
+    </section>
+  ) : (
+    <section class="wrap article-wrap">
+      <aside class="article-rail">
+        <div class="card rail-box">
+          <div class="rail-title">{pt ? 'Nesta página' : 'On this page'}</div>
+          <ul class="toc-list">
+            {article.sections.map((section, i) => (
+              <li>
+                <a href={`#sec-${i + 1}`}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {section.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="card rail-box">
+          <div class="rail-title">{pt ? 'Referência' : 'Reference'}</div>
+          <p class="small">{references[page]}</p>
+        </div>
+        <div class="card rail-box">
+          <div class="rail-title">
+            {pt ? 'Precisa de ajuda?' : 'Need help?'}
+          </div>
+          <p class="small">
+            {pt
+              ? 'Dúvidas sobre o app ou sobre esta página?'
+              : 'Questions about the app or this page?'}
+          </p>
+          <a class="small mono" href={pagePath(locale, 'support')}>
+            {contacts.support} →
+          </a>
+        </div>
       </aside>
-    )}
-  </article>
+      <div class="article-body">
+        {callouts[page] && (
+          <div class="article-callout">
+            <strong>{callouts[page]?.title}</strong>
+            <p>{callouts[page]?.text}</p>
+          </div>
+        )}
+        {article.sections.map((section, i) => (
+          <article class="article-sec" id={`sec-${i + 1}`}>
+            <div class="article-sec-num">{String(i + 1).padStart(2, '0')}</div>
+            <h2>{section.title}</h2>
+            <p>{section.text}</p>
+          </article>
+        ))}
+        {page === 'terms' && (
+          <p>
+            <a href={pagePath(locale, 'privacy')}>{t.footerLinks[0]}</a> ·{' '}
+            <a href={pagePath(locale, 'brand')}>{pt ? 'Marca' : 'Brand'}</a> ·{' '}
+            <a href={`mailto:${contacts.support}`}>{contacts.support}</a>
+          </p>
+        )}
+        {['privacy', 'accessibility'].includes(page) && (
+          <aside class="contact">
+            <ContactEmail {locale} channel="support" />
+            <p class="note">{t.contactNote}</p>
+          </aside>
+        )}
+      </div>
+    </section>
+  )}
 </BaseLayout>

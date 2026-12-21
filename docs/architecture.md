@@ -18,7 +18,7 @@ Astro build → dist/ → Cloudflare Static Assets
 páginas editoriais a partir das chaves de conteúdo; não são endpoints de servidor.
 `src/content/site.ts` concentra metadados, navegação e artigos tipados por idioma;
 `src/content/home.ts` concentra a narrativa e a matriz de produtos, sem fallback.
-`SignaturePreview` e `PlatformArchitecture` reutilizam a mesma composição em ambos
+`AppScreens` e `PlatformArchitecture` reutilizam a mesma composição em ambos
 os idiomas. As rotas existentes continuam intactas.
 `src/components` compõe páginas; `BaseLayout` centraliza navegação e metadados.
 `src/lib/site.mjs` valida a origem pública e mantém o contrato de rotas, testável
@@ -64,10 +64,11 @@ SEO conserva os gates de indexação, canonical/hreflang/sitemap e adiciona OG
 e idioma factuais, sem ratings, disponibilidade de app ou ofertas inventadas.
 Microdata evita scripts inline e preserva a CSP original.
 
-## Ecossistema e C2
+## Ecossistema e identidade editorial
 
-A empresa além da cotação. A identidade ativa é C2 — Monochrome + Signature Accent;
-Richmond Ink é histórica. Consulte [design canônico e tokens](design.md)
+A empresa além da cotação. A identidade ativa é a paleta editorial creme,
+verde-floresta e laranja queimado; C2 e Richmond Ink são históricas. Consulte
+[design e tokens](design.md)
 e a governança dos quatro repositórios ali vinculada. Avalie contratos, docs e
 mensagens públicas em Apple/backend/MCP/website; revisão não obriga editar todos.
 [Apple Apps](https://github.com/cursi-dev/lasso-ri),

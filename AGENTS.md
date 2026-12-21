@@ -7,9 +7,10 @@
 - Use Node 22 e npm com package-lock.json. Leia README e docs/architecture.md.
 - O app usa dados de exemplo. Não invente disponibilidade, métricas, depoimentos,
   preços, feed ao vivo, autenticação ou integrações. Valide afirmações no produto.
-- Preserve o ícone aprovado em 18/12/2026, fontes de sistema e hierarquia editorial. Use a
-  C2 — Monochrome + Signature Accent, conforme docs/design.md. Richmond Ink
-  (CURSI-105) é histórica. Nunca reintroduza a paleta anterior como alvo ativo.
+- Preserve o ícone aprovado em 18/12/2026 e a hierarquia editorial. Use a paleta
+  aprovada em 21/12/2026 (creme, verde-floresta e laranja queimado) e as fontes
+  locais Playfair Display, Inter e JetBrains Mono, conforme docs/design.md. C2 e
+  Richmond Ink são históricas. Nunca reintroduza a paleta anterior como alvo ativo.
 
 ## Arquitetura e conteúdo
 
@@ -92,5 +93,5 @@ Patrick aprova direção, merge, deploy, mudança de banco e gasto.
 - Conteúdo deve mudar em `/` e `/en/` no mesmo PR.
 - O app usa dados de exemplo. Sinalize promessa de feed ao vivo, métrica, preço ou integração.
 - A CSP não pode ganhar script ou estilo inline.
-- Cores devem usar tokens C2. Sinalize hex arbitrário ou retorno da Richmond Ink.
+- Cores devem usar tokens editoriais. Sinalize hex arbitrário ou retorno da C2/Richmond Ink.
 - O repositório é público. Sinalize segredo, dado pessoal ou detalhe interno.

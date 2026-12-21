@@ -169,34 +169,33 @@ for (const path of ['/', '/en/']) {
     await page.locator('#theme-light').check();
     await expect(page.locator('body')).toHaveCSS(
       'background-color',
-      'rgb(255, 255, 255)',
+      'rgb(245, 242, 235)',
     );
     await page.locator('#theme-dark').check();
     await expect(page.locator('body')).toHaveCSS(
       'background-color',
-      'rgb(16, 17, 20)',
+      'rgb(20, 23, 20)',
     );
     await page.locator('#theme-system').check();
     await expect(page.locator('body')).toHaveCSS(
       'background-color',
-      'rgb(16, 17, 20)',
+      'rgb(20, 23, 20)',
     );
     await page.emulateMedia({ colorScheme: 'light' });
     await expect(page.locator('body')).toHaveCSS(
       'background-color',
-      'rgb(255, 255, 255)',
+      'rgb(245, 242, 235)',
     );
     await page.locator('.theme-picker summary').click();
     await page.locator('.mobile-menu summary').click();
     await expect(page.locator('.mobile-menu nav')).toBeVisible();
     await page.locator('.mobile-menu summary').click();
-    await page.locator('.core-layer summary').click();
-    await expect(page.locator('.core-layer')).toHaveAttribute('open', '');
-    await expect(page.locator('.core-layer > p')).toBeVisible();
-    await page.locator('.api-layer summary').click();
-    await expect(page.locator('.api-layer > p')).toBeVisible();
-    await page.locator('.payment-dates summary').click();
-    await expect(page.locator('.payment-dates dl')).toBeVisible();
+    await expect(page.locator('.arch-diagram')).toBeVisible();
+    await expect(page.locator('.arch-tier.core-tier').first()).toBeVisible();
+    await expect(page.locator('.hero-stage img:visible').first()).toBeVisible();
+    await expect(
+      page.locator('.signature-stage img:visible').first(),
+    ).toBeVisible();
     await page.screenshot({
       path: testInfo.outputPath('no-js-expanded.png'),
       fullPage: true,
@@ -252,10 +251,8 @@ for (const path of ['/', '/en/']) {
       ),
     ).toBe(true);
     const copy = await page.locator('.hero-copy').boundingBox();
-    const preview = await page.locator('.compact').boundingBox();
-    const status = await page.locator('.availability-bar').boundingBox();
+    const preview = await page.locator('.hero-stage').boundingBox();
     expect(preview!.y).toBeGreaterThanOrEqual(copy!.y + copy!.height);
-    expect(status!.y).toBeGreaterThanOrEqual(preview!.y + preview!.height);
   });
 
   test(`${path} has stable layout, local-only resources and QA screenshots`, async ({
@@ -322,9 +319,7 @@ for (const path of ['/', '/en/']) {
     await page.setViewportSize({ width: 393, height: 852 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(path);
-    await page.locator('.core-layer summary').click();
-    await page.locator('.api-layer summary').click();
-    await page.locator('.payment-dates summary').click();
+    await page.locator('.faq-list summary').first().click();
     await page.locator('.theme-picker summary').click();
     expect(
       (
