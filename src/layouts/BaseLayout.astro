@@ -35,20 +35,13 @@ const socialImage = Astro.site
   ? new URL(`/assets/og-${locale === 'pt-BR' ? 'pt' : 'en'}.png`, Astro.site)
   : undefined;
 const allowIndex = import.meta.env.INDEX_SITE === 'true' && !noindex;
-const navigation =
-  locale === 'pt-BR'
-    ? [
-        ['Ecossistema', 'ecosystem'],
-        ['Apple Apps', 'apple'],
-        ['Intelligence', 'intelligence'],
-        ['Developers', 'platform'],
-      ]
-    : [
-        ['Ecosystem', 'ecosystem'],
-        ['Apple Apps', 'apple'],
-        ['Intelligence', 'intelligence'],
-        ['Developers', 'platform'],
-      ];
+const navigation = [
+  [t.nav[0], `${pagePath(locale)}#ecosystem`, page === 'home' && !noindex],
+  [t.nav[1], pagePath(locale, 'how-we-build'), page === 'how-we-build'],
+  [t.nav[2], pagePath(locale, 'roadmap'), page === 'roadmap'],
+  [t.nav[3], pagePath(locale, 'brand'), page === 'brand'],
+  [t.nav[4], pagePath(locale, 'support'), page === 'support'],
+] as const;
 const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
 ---
 
@@ -76,6 +69,27 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
     <meta
       name="theme-color"
       content={designTokens.tokens.backgroundPrimary.light}
+    />
+    <link
+      rel="preload"
+      href="/fonts/playfair-display-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     {['', '-16'].map((suffix) => (
       <>
@@ -149,56 +163,64 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
     </a>
     <header class="site-header">
       <div class="header-inner wrap">
-        <a class="brand" href={pagePath(locale)} aria-label="Lasso RI">
-          <Image
-            class="brand-icon-light"
-            src={brandIcon}
-            width={32}
-            height={32}
-            densities={[1, 2]}
-            format="webp"
-            alt=""
-            loading="eager"
-          />
-          <Image
-            class="brand-icon-dark"
-            src={darkBrandIcon}
-            width={32}
-            height={32}
-            densities={[1, 2]}
-            format="webp"
-            alt=""
-            loading="eager"
-          />
-          <span>
-            Lasso <span class="brand-ri">RI</span>
+        <a
+          class="brand brand-link"
+          href={pagePath(locale)}
+          aria-label="Lasso RI"
+        >
+          <span class="brand-mark">
+            <Image
+              class="brand-icon-light"
+              src={brandIcon}
+              width={32}
+              height={32}
+              densities={[1, 2]}
+              format="webp"
+              alt=""
+              loading="eager"
+            />
+            <Image
+              class="brand-icon-dark"
+              src={darkBrandIcon}
+              width={32}
+              height={32}
+              densities={[1, 2]}
+              format="webp"
+              alt=""
+              loading="eager"
+            />
+          </span>
+          <span class="brand-wordmark">
+            Lasso <span>RI</span>
           </span>
         </a>
         <nav
-          class="desktop-nav"
+          class="desktop-nav header-nav"
           aria-label={
             locale === 'pt-BR' ? 'Navegação principal' : 'Main navigation'
           }
         >
-          {navigation.map(([label, id]) => (
-            <a href={`${pagePath(locale)}#${id}`}>{label}</a>
+          {navigation.map(([label, href, current]) => (
+            <a
+              href={href}
+              aria-current={
+                current ? (href.includes('#') ? 'true' : 'page') : undefined
+              }
+            >
+              {label}
+            </a>
           ))}
-          <a
-            href={pagePath(locale, 'support')}
-            aria-current={page === 'support' ? 'page' : undefined}
-          >
-            {t.nav[2]}
-          </a>
         </nav>
         <div class="header-tools">
           <details class="theme-picker">
-            <summary
-              aria-label={locale === 'pt-BR' ? 'Aparência' : 'Appearance'}
-            >
-              <span aria-hidden="true">◐</span>
+            <summary aria-label={t.appearance}>
+              <span class="theme-icon" aria-hidden="true">
+                ◐
+              </span>
+              <span class="theme-label">{t.appearance}</span>
             </summary>
             <fieldset>
-              <legend>{locale === 'pt-BR' ? 'Aparência' : 'Appearance'}</legend>
+              <legend>{t.appearance}</legend>
               <label>
                 <input
                   id="theme-system"
@@ -207,7 +229,7 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
                   value="system"
                   checked
                 />
-                {locale === 'pt-BR' ? 'Sistema' : 'System'}
+                {t.themeSystem}
               </label>
               <label>
                 <input
@@ -216,44 +238,43 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
                   name="theme"
                   value="light"
                 />
-                {locale === 'pt-BR' ? 'Claro' : 'Light'}
+                {t.themeLight}
               </label>
               <label>
                 <input id="theme-dark" type="radio" name="theme" value="dark" />
-                {locale === 'pt-BR' ? 'Escuro' : 'Dark'}
+                {t.themeDark}
               </label>
             </fieldset>
           </details>
           <a
-            class="language-link"
+            class="language-link lang-pill"
             data-language
             href={pagePath(otherLocale, page)}
             lang={otherLocale}
             hreflang={otherLocale}
+            aria-label={`${t.otherLanguageShort} · ${t.otherLanguage}`}
           >
-            {t.otherLanguage}
+            {t.otherLanguageShort}
           </a>
           <details class="mobile-menu">
-            <summary>
-              Menu<span aria-hidden="true">+</span>
-            </summary>
+            <summary class="mobile-menu-btn">Menu</summary>
             <nav
               aria-label={
                 locale === 'pt-BR' ? 'Navegação móvel' : 'Mobile navigation'
               }
             >
-              {navigation.map(([label, id]) => (
-                <a href={`${pagePath(locale)}#${id}`}>
+              {navigation.map(([label, href, current]) => (
+                <a
+                  href={href}
+                  aria-current={
+                    current ? (href.includes('#') ? 'true' : 'page') : undefined
+                  }
+                >
                   {label}
-                  <span aria-hidden="true">↗</span>
                 </a>
               ))}
-              <a href={pagePath(locale, 'how-we-build')}>{t.nav[1]}</a>
-              <a
-                href={pagePath(locale, 'support')}
-                aria-current={page === 'support' ? 'page' : undefined}
-              >
-                {t.nav[2]}
+              <a href={`${pagePath(locale)}#platform`}>
+                {locale === 'pt-BR' ? 'Arquitetura' : 'Architecture'}
               </a>
             </nav>
           </details>
@@ -263,64 +284,96 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer wrap">
-      <div class="footer-top">
-        <div class="footer-identity">
-          <a class="footer-brand" href={pagePath(locale)}>
-            Lasso <span>RI</span>
-          </a>
-          <p>{t.footer}</p>
-          <div class="footer-contacts">
-            <a href={`mailto:${contacts.support}`}>{contacts.support}</a>
-            <a href={`mailto:${contacts.team}`}>{contacts.team}</a>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-identity">
+            <a class="brand-link footer-brand" href={pagePath(locale)}>
+              <span class="brand-mark">
+                <img
+                  class="brand-icon-light"
+                  src="/assets/lasso-icon.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <img
+                  class="brand-icon-dark"
+                  src="/assets/lasso-icon-dark.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+              </span>
+              <span class="brand-wordmark">
+                Lasso <span>RI</span>
+              </span>
+            </a>
+            <p>{t.footer}</p>
+            <div class="footer-contacts">
+              <a href={`mailto:${contacts.support}`}>{contacts.support}</a>
+              <a href={`mailto:${contacts.team}`}>{contacts.team}</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <nav aria-label={locale === 'pt-BR' ? 'Plataforma' : 'Platform'}>
+              <strong>{locale === 'pt-BR' ? 'Plataforma' : 'Platform'}</strong>
+              <a href={`${pagePath(locale)}#ecosystem`}>
+                {locale === 'pt-BR' ? 'Ecossistema' : 'Ecosystem'}
+              </a>
+              <a href={`${pagePath(locale)}#signature`}>
+                {locale === 'pt-BR' ? 'Experiência Apple' : 'Apple experience'}
+              </a>
+              <a href={`${pagePath(locale)}#platform`}>
+                {locale === 'pt-BR' ? 'Arquitetura' : 'Architecture'}
+              </a>
+              <a href={pagePath(locale, 'brand')}>
+                {locale === 'en' ? 'Brand' : 'Marca'}
+              </a>
+              <a href={pagePath(locale, 'how-we-build')}>{t.nav[1]}</a>
+            </nav>
+          </div>
+          <div class="footer-col">
+            <nav
+              aria-label={locale === 'pt-BR' ? 'Informações' : 'Information'}
+            >
+              <strong>Lasso RI</strong>
+              <a href={pagePath(locale, 'support')}>{t.nav[4]}</a>
+              <a href={pagePath(locale, 'contact')}>{t.contact}</a>
+              {footerPages.map((key, i) => (
+                <a href={pagePath(locale, key)}>{t.footerLinks[i]}</a>
+              ))}
+              <a href={`${pagePath(locale)}#faq`}>{t.faqLabel}</a>
+            </nav>
           </div>
         </div>
-        <nav aria-label={locale === 'pt-BR' ? 'Plataforma' : 'Platform'}>
-          <strong>{locale === 'pt-BR' ? 'Plataforma' : 'Platform'}</strong>
-          {navigation.map(([label, id]) => (
-            <a href={`${pagePath(locale)}#${id}`}>{label}</a>
-          ))}
-          <a href={pagePath(locale, 'brand')}>
-            {locale === 'en' ? 'Brand' : 'Marca'}
+        <div class="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} Patrick Fonseca. {t.rights}
+          </span>
+          <a
+            href="https://cursi.dev/"
+            class="made-by"
+            lang="en"
+            aria-label="Made by cursi."
+          >
+            Made by
+            <img
+              class="studio-light"
+              src="/studio/cursi-wordmark-light.svg"
+              alt=""
+              width="54"
+              height="17"
+            />
+            <img
+              class="studio-dark"
+              src="/studio/cursi-wordmark-dark.svg"
+              alt=""
+              width="54"
+              height="17"
+            />
           </a>
-          <a href={pagePath(locale, 'how-we-build')}>{t.nav[1]}</a>
-        </nav>
-        <nav aria-label={locale === 'pt-BR' ? 'Informações' : 'Information'}>
-          <strong>Lasso RI</strong>
-          <a href={pagePath(locale, 'support')}>{t.nav[2]}</a>
-          <a href={pagePath(locale, 'contact')}>{t.contact}</a>
-          {footerPages.map((key, i) => (
-            <a href={pagePath(locale, key)}>{t.footerLinks[i]}</a>
-          ))}
-          <a href={`${pagePath(locale)}#faq`}>{t.faqLabel}</a>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>
-          © {new Date().getFullYear()} Patrick Fonseca. {t.rights}
-        </span>
-        <a
-          href="https://cursi.dev/"
-          class="made-by"
-          lang="en"
-          aria-label="Made by cursi."
-        >
-          Made by
-          <img
-            class="studio-light"
-            src="/studio/cursi-wordmark-light.svg"
-            alt=""
-            width="54"
-            height="17"
-          />
-          <img
-            class="studio-dark"
-            src="/studio/cursi-wordmark-dark.svg"
-            alt=""
-            width="54"
-            height="17"
-          />
-        </a>
+        </div>
       </div>
     </footer>
     <script>

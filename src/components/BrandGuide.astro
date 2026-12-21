@@ -1,25 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { brandCopy } from '../content/brand';
-import { contacts, type Locale } from '../content/site';
+import { contacts, copy, type Locale } from '../content/site';
+import { pagePath } from '../lib/site.mjs';
 import '../styles/identity.css';
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = brandCopy[locale === 'en' ? 'en' : 'pt'];
-const colors = ['#15171A', '#FFFFFF', '#2463EB', '#8AB4FF', '#101114'];
-const iconColors = [
-  ['edge', '#0B2A1F', '#061812'],
-  ['field', '#3A9C72', '#1E6A4B'],
-  ['clip', '#FFFDF6', '#EFE6D2'],
-  ['last', '#FFDA63', '#F6A21A'],
+const ui = copy[locale];
+const pt = locale === 'pt-BR';
+const wordmarks = [
+  ['light', t.light, 'tile-light', 'wordmark-light.svg'],
+  ['dark', t.dark, 'tile-dark', 'wordmark-dark.svg'],
+  ['mono', t.mono, 'tile-white', 'wordmark-mono.svg'],
+  ['white', t.white, 'tile-green', 'wordmark-white.svg'],
 ] as const;
 const symbols = [
-  ['light', t.light],
-  ['dark', t.dark],
-  ['mono', t.mono],
-  ['white', t.white],
+  ['light', `${t.symbol} · ${t.light}`, 'tile-light', 'symbol-light.svg'],
+  ['dark', `${t.symbol} · ${t.dark}`, 'tile-dark', 'symbol-dark.svg'],
+  ['mono', `${t.symbol} · ${t.mono}`, 'tile-white', 'symbol-mono.svg'],
+  ['white', `${t.symbol} · ${t.white}`, 'tile-green', 'symbol-white.svg'],
 ] as const;
 const wrong = [
   'no-border',
@@ -29,13 +31,84 @@ const wrong = [
   'recolor',
   'stretch',
 ] as const;
-const base = '/brand/kit/';
-const styles = [
-  ['light', t.light],
-  ['dark', t.dark],
-  ['mono', t.mono],
-  ['white', t.white],
+const lightSwatches = pt
+  ? [
+      ['swatch-canvas', 'Canvas Creme', '#F5F2EB', 'Fundo principal'],
+      [
+        'swatch-card-surface',
+        'Superfície Card',
+        '#FCFAF7',
+        'Cartões e painéis',
+      ],
+      ['swatch-forest', 'Verde-Floresta', '#193F2E', 'Ação primária e marca'],
+      [
+        'swatch-orange',
+        'Laranja Queimado',
+        '#C96A19',
+        'Acento (#9A4E0F em texto)',
+      ],
+    ]
+  : [
+      ['swatch-canvas', 'Cream canvas', '#F5F2EB', 'Main background'],
+      ['swatch-card-surface', 'Card surface', '#FCFAF7', 'Cards and panels'],
+      ['swatch-forest', 'Forest green', '#193F2E', 'Primary action and brand'],
+      ['swatch-orange', 'Burnt orange', '#C96A19', 'Accent (#9A4E0F for text)'],
+    ];
+const darkSwatches = pt
+  ? [
+      ['swatch-dark-canvas', 'Canvas Escuro', '#141714', 'Fundo principal'],
+      [
+        'swatch-dark-card',
+        'Card Elevado',
+        '#242A24',
+        '+1 tom com borda #41443E',
+      ],
+      [
+        'swatch-dark-green',
+        'Verde Escuro',
+        '#2F6B4F',
+        'Preenchimento (#4E8F6C borda)',
+      ],
+      ['swatch-amber', 'Âmbar Quente', '#E8A15A', 'Acento e destaques'],
+    ]
+  : [
+      ['swatch-dark-canvas', 'Dark canvas', '#141714', 'Main background'],
+      [
+        'swatch-dark-card',
+        'Elevated card',
+        '#242A24',
+        '+1 tone with #41443E border',
+      ],
+      ['swatch-dark-green', 'Dark green', '#2F6B4F', 'Fill (#4E8F6C outline)'],
+      ['swatch-amber', 'Warm amber', '#E8A15A', 'Accent and highlights'],
+    ];
+const iconSwatches = [
+  [
+    'swatch-edge',
+    t.parts.edge,
+    '#0B2A1F',
+    pt ? 'Moldura da prancheta · #061812' : 'Clipboard frame · #061812',
+  ],
+  [
+    'swatch-field',
+    t.parts.field,
+    '#3A9C72',
+    pt ? 'Fundo verde do campo · #1E6A4B' : 'Green field · #1E6A4B',
+  ],
+  [
+    'swatch-clip',
+    t.parts.clip,
+    '#FFFDF6',
+    pt ? 'Creme claro · #EFE6D2' : 'Light cream · #EFE6D2',
+  ],
+  [
+    'swatch-last',
+    t.parts.last,
+    '#FFDA63',
+    pt ? 'Dourado de destaque · #F6A21A' : 'Highlight gold · #F6A21A',
+  ],
 ] as const;
+const base = '/brand/kit/';
 ---
 
 <BaseLayout
@@ -45,357 +118,356 @@ const styles = [
   description={t.intro}
 >
   <div class="identity">
-    <div class="intro">
-      <div>
-        <h1>{t.brand} · Lasso RI</h1>
-        <p>{t.intro}</p>
-        <a class="get" href={base + 'lasso-brand.zip'} download>
-          {t.download} <span>ZIP ↓</span>
-        </a>
-      </div>
-      <div class="proof">
-        <img
-          class="on-day"
-          src={base + 'icon-light.png'}
-          alt="Lasso RI"
-          width="1024"
-          height="1024"
-        />
-        <img
-          class="on-night"
-          src={base + 'icon-dark.png'}
-          alt="Lasso RI"
-          width="1024"
-          height="1024"
-        />
-      </div>
-    </div>
-    <section>
-      <h2>{t.idea}</h2>
-      <p>{t.ideaText}</p>
-    </section>
-    <section>
-      <h2>{t.build}</h2>
-      <p>{t.buildText}</p>
-      <div class="sheet diagram">
-        <img
-          src={base + 'construction.svg'}
-          alt={t.buildAlt}
-          width="702"
-          height="665"
-          loading="lazy"
-        />
-      </div>
-      <p>{t.platforms}</p>
-    </section>
-    <section>
-      <h2>{t.logo}</h2>
-      <div class="pairs">
-        {styles.map(([variant, label]) => (
-          <figure>
-            <div
-              class={
-                variant === 'dark' || variant === 'white'
-                  ? 'sheet night'
-                  : 'sheet'
-              }
-            >
-              <img src={base + 'wordmark-' + variant + '.svg'} alt="Lasso RI" />
-            </div>
-            <figcaption>
-              {label}
-              <a
-                href={base + 'wordmark-' + variant + '.svg'}
-                download
-                aria-label={t.logo + ' · ' + label + ' SVG'}
-              >
-                SVG ↓
-              </a>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-    <section>
-      <h2>{t.icon} · Favicon</h2>
-      <div class="pairs">
-        {styles.slice(0, 2).map(([variant, label]) => (
-          <figure>
-            <div
-              class={variant === 'dark' ? 'sheet night square' : 'sheet square'}
-            >
-              <img
-                loading="lazy"
-                src={base + 'icon-' + variant + '.png'}
-                alt="Lasso RI"
-              />
-            </div>
-            <figcaption>
-              {label}
-              <a
-                href={base + 'icon-' + variant + '.png'}
-                download
-                aria-label={t.icon + ' · ' + label + ' PNG'}
-              >
-                1024 px · PNG ↓
-              </a>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-      <div class="files">
-        <a href={base + 'avatar.png'} download>
-          {t.avatar} · 256 px ↓
-        </a>
-        {[16, 32].map((size) =>
-          ['', '-dark'].map((mode) => (
-            <a href={base + 'favicon-' + size + mode + '.png'} download>
-              <img
-                src={base + 'favicon-' + size + mode + '.png'}
-                width={size}
-                height={size}
-                alt=""
-              />
-              &nbsp; Favicon · {size} px, {mode ? t.tabDark : t.tabLight} ↓
+    <section class="page-hero">
+      <div class="wrap brand-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label={pt ? 'Caminho' : 'Breadcrumb'}>
+            <a href={pagePath(locale)}>{ui.home}</a>
+            <span aria-hidden="true">/</span>
+            <span>{t.brand}</span>
+          </nav>
+          <p class="eyebrow">{t.eyebrow}</p>
+          <h1 class="h1-page">{t.title}</h1>
+          <p class="lead">{t.intro}</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href={base + 'lasso-brand.zip'} download>
+              {t.kit}
             </a>
-          )),
-        )}
-      </div>
-    </section>
-    <section>
-      <h2>{t.symbol}</h2>
-      <p>{t.symbolText}</p>
-      <div class="pairs four">
-        {symbols.map(([variant, label]) => (
-          <figure>
-            <div
-              class={
-                variant === 'dark' || variant === 'white'
-                  ? 'sheet night square'
-                  : 'sheet square'
-              }
-            >
-              <img
-                loading="lazy"
-                src={base + 'symbol-' + variant + '.svg'}
-                alt="Lasso RI"
-              />
-            </div>
-            <figcaption>
-              {label}
-              <a
-                href={base + 'symbol-' + variant + '.svg'}
-                download
-                aria-label={t.symbol + ' · ' + label + ' SVG'}
-              >
-                SVG ↓
-              </a>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-    <section>
-      <h2>{t.sizes}</h2>
-      <p>{t.spacing}</p>
-      <figure class="space">
-        <div class="sheet diagram">
+            <a class="btn btn-secondary" href={pagePath(locale, 'contact')}>
+              {t.request}
+            </a>
+          </div>
+        </div>
+        <div class="card brand-icon-showcase">
           <img
-            src={base + 'clear-space.svg'}
-            alt={t.spaceAlt}
-            width="520"
-            height="520"
-            loading="lazy"
+            src={base + 'icon-light.png'}
+            alt={
+              pt
+                ? 'Ícone Lasso RI — versão clara'
+                : 'Lasso RI icon — light version'
+            }
+            width="1024"
+            height="1024"
+          />
+          <img
+            src={base + 'icon-dark.png'}
+            alt={
+              pt
+                ? 'Ícone Lasso RI — versão escura'
+                : 'Lasso RI icon — dark version'
+            }
+            width="1024"
+            height="1024"
           />
         </div>
-        <figcaption>{t.space}</figcaption>
-      </figure>
-      <div class="small-sizes">
-        <img
-          src={base + 'wordmark-light.svg'}
-          class="on-day"
-          width="104"
-          alt="Lasso RI"
-        />
-        <img
-          src={base + 'wordmark-dark.svg'}
-          class="on-night"
-          width="104"
-          alt="Lasso RI"
-        />{' '}
-        104 px ·{' '}
-        <img
-          class="tiny"
-          src={base + 'avatar.png'}
-          width="29"
-          height="29"
-          alt=""
-        />
-        29 px ·{' '}
-        <img src={base + 'favicon-16.png'} width="16" height="16" alt="" />
-        16 px
       </div>
     </section>
-    <section>
-      <h2>{t.iconColors}</h2>
-      <p>{t.iconColorsText}</p>
-      <dl class="tones">
-        {iconColors.map(([part, from, to]) => (
-          <div>
-            <dt>
-              <span class={'tone ' + part} />
-              {t.parts[part]}
-            </dt>
-            <dd>
-              <code>{from}</code> <code>{to}</code>
-            </dd>
+
+    <section class="section" id="kit">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="sec-num">
+            <span class="num">01</span>
+            <span>{pt ? 'Logotipo e Símbolo' : 'Wordmark and symbol'}</span>
           </div>
-        ))}
-      </dl>
-    </section>
-    <section>
-      <h2>{t.uiColors}</h2>
-      <div class="chips">
-        {colors.map((color) => (
-          <button
-            type="button"
-            data-color={color}
-            aria-label={t.copy + ' ' + color}
-          >
-            <span class="swatch"></span>
-            <code>{color}</code>
-            <small>{t.copy}</small>
-          </button>
-        ))}
+          <h2 class="h2">{t.versionsTitle}</h2>
+          <p class="lead">{t.symbolText}</p>
+        </div>
+        <div class="specimen-grid section-swatch-block">
+          {wordmarks.map(([, label, tile, file]) => (
+            <div class="specimen-tile">
+              <div class={`specimen-stage wordmark-stage ${tile}`}>
+                <img src={base + file} alt={`${t.logo} · ${label}`} />
+              </div>
+              <div class="specimen-meta">
+                <span>{label}</span>
+                <a
+                  href={base + file}
+                  download
+                  aria-label={t.logo + ' · ' + label + ' SVG'}
+                >
+                  SVG
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="specimen-grid">
+          {symbols.map(([, label, tile, file]) => (
+            <div class="specimen-tile">
+              <div class={`specimen-stage ${tile}`}>
+                <img src={base + file} alt={label} />
+              </div>
+              <div class="specimen-meta">
+                <span>{label}</span>
+                <a
+                  href={base + file}
+                  download
+                  aria-label={t.symbol + ' · ' + label + ' SVG'}
+                >
+                  SVG
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="brand-files">
+          <a href={base + 'icon-light.png'} download>
+            {t.icon} · {t.light} · 1024 px · PNG
+          </a>
+          <a href={base + 'icon-dark.png'} download>
+            {t.icon} · {t.dark} · 1024 px · PNG
+          </a>
+          <a href={base + 'avatar.png'} download>
+            {t.avatar} · 256 px
+          </a>
+          {[16, 32].map((size) =>
+            ['', '-dark'].map((mode) => (
+              <a href={base + 'favicon-' + size + mode + '.png'} download>
+                Favicon · {size} px, {mode ? t.tabDark : t.tabLight}
+              </a>
+            )),
+          )}
+        </div>
       </div>
-      <p
-        class="status"
-        role="status"
-        data-done={t.copied}
-        data-manual={t.manual}
-      ></p>
     </section>
-    <section>
-      <h2>{t.type}</h2>
-      <div class="specimen">
-        Lasso RI <span>Aa 0123</span>
-      </div>
-      <p>{t.fonts}</p>
-    </section>
-    <section>
-      <h2>{t.uses}</h2>
-      <div class="applications">
-        <figure>
-          <div>
-            <img
-              class="on-day"
-              height="30"
-              src={base + 'wordmark-light.svg'}
-              alt="Lasso RI"
-            />
-            <img
-              class="on-night"
-              height="30"
-              src={base + 'wordmark-dark.svg'}
-              alt="Lasso RI"
-            />
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="sec-num">
+            <span class="num">02</span>
+            <span>
+              {pt ? 'A ideia e Construção' : 'The idea and construction'}
+            </span>
           </div>
-          <figcaption>{t.header}</figcaption>
-        </figure>
-        <figure>
-          <div>
-            <img
-              class="round"
-              width="42"
-              height="42"
-              src={base + 'avatar.png'}
-              alt=""
-            />
-            Lasso RI
+          <h2 class="h2">{t.ideaTitle}</h2>
+          <p class="lead">{t.ideaText}</p>
+        </div>
+        <div class="construction-grid">
+          <div class="card construction-card">
+            <div class="construction-stage">
+              <img
+                src={base + 'construction.svg'}
+                alt={t.buildAlt}
+                width="702"
+                height="665"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="h3">
+              {pt ? 'Construção em 1024 px' : 'Construction at 1024 px'}
+            </h3>
+            <p class="body">{t.buildText}</p>
+            <p class="body">{t.platforms}</p>
           </div>
-          <figcaption>{t.avatar}</figcaption>
-        </figure>
-        <figure>
-          <div lang="en">
-            Made by{' '}
-            <img
-              class="on-day"
-              height="17"
-              src="/studio/cursi-wordmark-light.svg"
-              alt="cursi."
-            />
-            <img
-              class="on-night"
-              height="17"
-              src="/studio/cursi-wordmark-dark.svg"
-              alt="cursi."
-            />
+          <div class="card construction-card">
+            <div class="construction-stage">
+              <img
+                src={base + 'clear-space.svg'}
+                alt={t.spaceAlt}
+                width="520"
+                height="520"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="h3">
+              {pt ? 'Área de respiro e mínimos' : 'Clear space and minima'}
+            </h3>
+            <p class="body">{t.spacing}</p>
           </div>
-          <figcaption>{t.credit}</figcaption>
-        </figure>
-      </div>
-      <div class="rules">
-        <p>
-          {t.yes}
-          <strong>Lasso RI</strong>
-        </p>
-        <p>
-          {t.no}
-          <strong class="wrong">LassoRI</strong>
-        </p>
+        </div>
       </div>
     </section>
-    <section>
-      <h2>{t.avoid}</h2>
-      <ul class="wrongs">
-        {wrong.map((key) => (
-          <li>
-            <img
-              src={base + 'misuse-' + key + '.svg'}
-              alt=""
-              width="320"
-              height="320"
-              loading="lazy"
-            />
-            <span>{t.wrong[key]}</span>
-          </li>
-        ))}
-      </ul>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="sec-num">
+            <span class="num">03</span>
+            <span>{t.colors}</span>
+          </div>
+          <h2 class="h2">{t.paletteTitle}</h2>
+          <p class="lead">{t.paletteLead}</p>
+        </div>
+        <h3 class="h4 section-swatch-title">{t.lightMode}</h3>
+        <div class="swatch-grid section-swatch-block">
+          {lightSwatches.map(([tone, name, hex, role]) => (
+            <div class="swatch-card">
+              <div class={`swatch-color ${tone}`}></div>
+              <div class="swatch-info">
+                <strong>{name}</strong>
+                <code>{hex}</code>
+                <span>{role}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <h3 class="h4 section-swatch-title">{t.darkMode}</h3>
+        <div class="swatch-grid section-swatch-block">
+          {darkSwatches.map(([tone, name, hex, role]) => (
+            <div class="swatch-card">
+              <div class={`swatch-color ${tone}`}></div>
+              <div class="swatch-info">
+                <strong>{name}</strong>
+                <code>{hex}</code>
+                <span>{role}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <h3 class="h4 section-swatch-title">{t.iconColors}</h3>
+        <p class="body section-swatch-title">{t.iconColorsText}</p>
+        <div class="swatch-grid">
+          {iconSwatches.map(([tone, name, hex, role]) => (
+            <div class="swatch-card">
+              <div class={`swatch-color ${tone}`}></div>
+              <div class="swatch-info">
+                <strong>{name}</strong>
+                <code>{hex}</code>
+                <span>{role}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
-    <section class="terms">
-      <h2>{t.terms}</h2>
-      <p>{t.policy}</p>
-      <div class="files">
-        <a href={`mailto:${contacts.team}`}>{contacts.team}</a>
-        <a href={base + 'BRAND_USAGE.md'} download>
-          {t.terms} ↓
-        </a>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="sec-num">
+            <span class="num">04</span>
+            <span>{t.type}</span>
+          </div>
+          <h2 class="h2">{t.typeTitle}</h2>
+          <p class="lead">{t.typeLead}</p>
+        </div>
+        <div class="type-specimens">
+          <div class="card type-card">
+            <span class="stage-pill stage-active">
+              {pt ? 'Display · Títulos' : 'Display · Titles'}
+            </span>
+            <div class="type-sample-display">Playfair Display</div>
+            <p class="small">
+              {pt
+                ? 'Usada em H1, H2, nomes de empresa e títulos de seção. Peso 600 com tracking negativo discreto.'
+                : 'Used for H1, H2, company names and section titles. Weight 600 with discreet negative tracking.'}
+            </p>
+          </div>
+          <div class="card type-card">
+            <span class="stage-pill stage-planned">
+              {pt ? 'Texto · Interface' : 'Text · Interface'}
+            </span>
+            <div class="type-sample-ui">Inter Regular</div>
+            <p class="small">
+              {pt
+                ? 'Corpo de leitura, navegação, cartões e controles. Medida máxima de 68 caracteres nos artigos.'
+                : 'Reading text, navigation, cards and controls. Articles stay within about 68 characters.'}
+            </p>
+          </div>
+          <div class="card type-card">
+            <span class="stage-pill stage-highlight">
+              {pt ? 'Dados · Tabular' : 'Data · Tabular'}
+            </span>
+            <div class="type-sample-mono">TAEE11 · R$ 0,42</div>
+            <p class="small">{t.fonts}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="sec-num">
+            <span class="num">05</span>
+            <span>{t.avoid}</span>
+          </div>
+          <h2 class="h2">{t.avoidTitle}</h2>
+        </div>
+        <div class="misuse-grid">
+          {wrong.map((key) => (
+            <div class="card misuse-card">
+              <div class="misuse-stage">
+                <img
+                  src={base + 'misuse-' + key + '.svg'}
+                  alt=""
+                  width="320"
+                  height="320"
+                  loading="lazy"
+                />
+              </div>
+              <div class="misuse-label">
+                <span class="misuse-x">✕</span>
+                {t.wrong[key]}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="applications">
+          <figure>
+            <div>
+              <img
+                class="on-day"
+                height="30"
+                src={base + 'wordmark-light.svg'}
+                alt="Lasso RI"
+              />
+              <img
+                class="on-night"
+                height="30"
+                src={base + 'wordmark-dark.svg'}
+                alt="Lasso RI"
+              />
+            </div>
+            <figcaption>{t.header}</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <img
+                class="round"
+                width="42"
+                height="42"
+                src={base + 'avatar.png'}
+                alt=""
+              />
+              Lasso RI
+            </div>
+            <figcaption>{t.avatar}</figcaption>
+          </figure>
+          <figure>
+            <div lang="en">
+              Made by
+              <img
+                class="on-day"
+                height="17"
+                src="/studio/cursi-wordmark-light.svg"
+                alt="cursi."
+              />
+              <img
+                class="on-night"
+                height="17"
+                src="/studio/cursi-wordmark-dark.svg"
+                alt="cursi."
+              />
+            </div>
+            <figcaption>{t.credit}</figcaption>
+          </figure>
+        </div>
+        <div class="article-callout">
+          <strong>
+            {pt ? 'USO EDITORIAL DA MARCA' : 'EDITORIAL BRAND USE'}
+          </strong>
+          <p>{t.policy}</p>
+        </div>
+        <div class="brand-files">
+          <a href={`mailto:${contacts.team}`}>{contacts.team}</a>
+          <a href={base + 'BRAND_USAGE.md'} download>
+            {t.terms}
+          </a>
+        </div>
       </div>
     </section>
   </div>
-  <script>
-    const status = document.querySelector<HTMLElement>('.identity .status');
-    document
-      .querySelectorAll<HTMLButtonElement>('.identity [data-color]')
-      .forEach((button) => {
-        button.addEventListener('click', async () => {
-          const color = button.dataset.color;
-          if (!color || !status) return;
-          try {
-            await navigator.clipboard.writeText(color);
-            status.textContent = status.dataset.done + ' ' + color;
-          } catch {
-            const code = button.querySelector('code');
-            if (code) {
-              const range = document.createRange();
-              range.selectNodeContents(code);
-              const selection = window.getSelection();
-              selection?.removeAllRanges();
-              selection?.addRange(range);
-            }
-            status.textContent = status.dataset.manual + ' ' + color;
-          }
-        });
-      });
-  </script>
 </BaseLayout>

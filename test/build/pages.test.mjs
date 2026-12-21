@@ -141,7 +141,11 @@ for (const locale of locales) {
       locale === 'pt-BR'
         ? 'O Lasso RI reúne comunicados, proventos e eventos por empresa. A prévia usa dados de exemplo.'
         : 'Lasso RI brings company filings, dividends and events together. The preview uses sample data.';
-    assert.equal($('.hero-intro').text(), description);
+    const heroLead =
+      locale === 'pt-BR'
+        ? 'Comunicados oficiais, proventos e agenda de eventos organizados por empresa — com origem preservada e leitura calma, sem ruído de mercado.'
+        : 'Official filings, distributions and event calendars organized by company — with sources preserved and a calm reading experience, without market noise.';
+    assert.equal($('.hero-intro').text(), heroLead);
     for (const selector of [
       'meta[name="description"]',
       'meta[property="og:description"]',
@@ -149,9 +153,16 @@ for (const locale of locales) {
     ]) {
       assert.equal($(selector).attr('content'), description);
     }
-    assert.equal($('.product').length, 6);
-    assert.equal($('.product .stage').length, 6);
+    assert.equal($('.product').length, 5);
+    assert.equal($('.product .stage').length, 5);
     assert.equal($('.architecture-channels a').length, 6);
+    assert.match(
+      $('body').text(),
+      locale === 'pt-BR'
+        ? /Proveniência e Acompanhamento/
+        : /Provenance & Monitoring/,
+    );
+    assert.doesNotMatch($('h2, .sec-num, .eyebrow').text(), /Intelligence/);
     assert.match(
       $('.demo-disclaimer').text(),
       locale === 'pt-BR'
@@ -163,7 +174,8 @@ for (const locale of locales) {
       0,
     );
     assert.equal($('[style]').length, 0);
-    assert.equal($('.signature-preview').length, 2);
+    assert.equal($('.hero-stage img').length, 4);
+    assert.equal($('.signature-stage img').length, 6);
     for (const image of $(
       'meta[property="og:image"],meta[name="twitter:image"]',
     ).toArray()) {

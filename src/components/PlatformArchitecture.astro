@@ -6,75 +6,72 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = home[locale];
+const channelTargets = [
+  'apple',
+  'web',
+  'api',
+  'mcp',
+  'monitoring',
+  'monitoring',
+];
 ---
 
-<div class="architecture" aria-describedby="architecture-note">
-  <div class="source-layer">
-    <p class="layer-label">{t.sourceTitle}</p>
-    <ul>
-      {t.sources.map((source) => (
-        <li>{source}</li>
-      ))}
-    </ul>
-  </div>
-  <div class="flow-connector" aria-hidden="true">
-    <span>↓</span>
-  </div>
-  <div class="foundation-layers">
-    <details class="architecture-layer core-layer">
-      <summary>
-        <span class="layer-symbol" aria-hidden="true">
-          ≋
-        </span>
-        <span>
-          <strong>Lasso RI Core</strong>
-          <span>{t.coreText}</span>
-        </span>
-        <span class="layer-expand">
-          <span>{t.inspect}</span>
-          <b aria-hidden="true">+</b>
-        </span>
-      </summary>
-      <p>{t.coreDetail}</p>
-    </details>
-    <div class="flow-connector" aria-hidden="true">
-      <span>↓</span>
+<div
+  class="card arch-diagram architecture"
+  aria-describedby="architecture-note"
+>
+  <div class="arch-tier">
+    <div class="arch-tier-head">
+      <span class="arch-tier-name">{t.sourceTitle}</span>
+      <span class="arch-tier-tag">{t.sourceTag}</span>
     </div>
-    <details class="architecture-layer api-layer">
-      <summary>
-        <span class="layer-symbol" aria-hidden="true">
-          {'{ }'}
-        </span>
-        <span>
-          <strong>Lasso RI API</strong>
-          <span>{t.apiText}</span>
-        </span>
-        <span class="layer-expand">
-          <span>REST / OpenAPI</span>
-          <b aria-hidden="true">+</b>
-        </span>
-      </summary>
-      <p>{t.apiDetail}</p>
-    </details>
+    <div class="arch-sources">
+      {t.sources.map((source) => (
+        <span class="arch-chip">{source}</span>
+      ))}
+    </div>
   </div>
-  <div class="channel-branches" aria-hidden="true">
-    <span>↓</span>
+  <div class="arch-arrow" aria-hidden="true">
+    ↓
   </div>
-  <ul class="architecture-channels">
-    {t.products.map((product) => (
+  <div class="arch-tier core-tier">
+    <div class="arch-tier-head">
+      <span class="arch-tier-name">{t.coreTitle}</span>
+      <span class="arch-tier-tag">{t.coreTag}</span>
+    </div>
+    <p class="body">
+      <strong>{t.coreText}</strong> {t.coreDetail}
+    </p>
+  </div>
+  <div class="arch-arrow" aria-hidden="true">
+    ↓
+  </div>
+  <div class="arch-tier core-tier">
+    <div class="arch-tier-head">
+      <span class="arch-tier-name">{t.apiTitle}</span>
+      <span class="arch-tier-tag">{t.apiTag}</span>
+    </div>
+    <p class="body">
+      <strong>{t.apiText}</strong> {t.apiDetail}
+    </p>
+  </div>
+  <div class="arch-arrow" aria-hidden="true">
+    ↓
+  </div>
+  <ul class="arch-channels architecture-channels">
+    {t.channels.map(([symbol, name, stage], i) => (
       <li>
-        <a href={`#${product.id}`}>
-          <span aria-hidden="true">{product.symbol}</span>
-          <strong>{product.name}</strong>
-          <small>{product.stage}</small>
-          <span class="channel-arrow" aria-hidden="true">
-            ↗
+        <a class="arch-channel" href={`#${channelTargets[i] ?? 'ecosystem'}`}>
+          <span class="sym" aria-hidden="true">
+            {symbol}
           </span>
+          <strong>{name}</strong>
+          <span>{stage}</span>
         </a>
       </li>
     ))}
   </ul>
+  <p class="small architecture-note" id="architecture-note">
+    {t.architectureNote}
+  </p>
 </div>
-<p class="note architecture-note" id="architecture-note">
-  {t.architectureNote}
-</p>

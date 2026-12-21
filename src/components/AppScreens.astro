@@ -1,0 +1,23 @@
+---
+interface Props {
+  name: '01-home' | '02-empresa' | '03-documento' | '04-evento' | '05-provento';
+  alt: string;
+}
+const { name, alt } = Astro.props;
+const darkName = `${name}-dark`;
+---
+
+<img
+  class="only-light"
+  src={`/assets/screens/light/${name}.png`}
+  alt={alt}
+  width="390"
+  height="844"
+/>
+<img
+  class="only-dark"
+  src={`/assets/screens/dark/${darkName}.png`}
+  alt={alt}
+  width="390"
+  height="844"
+/>

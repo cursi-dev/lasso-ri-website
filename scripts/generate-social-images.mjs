@@ -7,7 +7,14 @@ const icon = (
     new URL('../public/assets/lasso-icon-dark.png', import.meta.url),
   )
 ).toString('base64');
-// Editorial assets only. Requires Chromium installed with Playwright.
+const playfair = (
+  await readFile(
+    new URL('../public/fonts/playfair-display-latin.woff2', import.meta.url),
+  )
+).toString('base64');
+const inter = (
+  await readFile(new URL('../public/fonts/inter-latin.woff2', import.meta.url))
+).toString('base64');
 import { chromium } from '@playwright/test';
 const browser = await chromium.launch();
 try {
@@ -16,20 +23,32 @@ try {
     deviceScaleFactor: 1,
   });
   for (const [locale, title, description] of [
-    [
-      'pt',
-      'A empresa além<br>da cotação.',
-      'Inteligência de Relações com Investidores',
-    ],
-    [
-      'en',
-      'The company beyond<br>the stock price.',
-      'Investor relations intelligence',
-    ],
+    ['pt', 'A empresa além<br>da cotação.', 'Relações com Investidores · B3'],
+    ['en', 'The company beyond<br>the stock price.', 'Investor Relations · B3'],
   ]) {
     await p.setContent(
-      `<html><style>*{box-sizing:border-box}body{margin:0;background:${tokens.backgroundPrimary.dark};color:${tokens.textPrimary.dark};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:60px 72px}.brand{font-size:32px;font-weight:600;letter-spacing:-1.4px}.brand span{color:${tokens.textPrimary.dark};font-weight:400}p{font-size:18px;color:${tokens.textSecondary.dark};margin:42px 0 24px}h1{font-size:78px;line-height:1.05;letter-spacing:-4px;margin:0;font-weight:650}.line{height:1px;background:${tokens.borderSubtle.dark};margin-top:48px}.bottom{display:flex;justify-content:space-between;font-size:15px;color:${tokens.textSecondary.dark};margin-top:24px}.ring{position:absolute;width:450px;height:450px;border:1px solid ${tokens.borderSubtle.dark};border-radius:50%;right:-190px;top:100px}.icon{position:absolute;left:896px;top:92px;width:232px;border-radius:22.37%}.ring.two{width:600px;height:600px;right:-265px;top:25px}</style><body><div class='brand'>Lasso <span>RI</span></div><p>${description}</p><h1>${title}</h1><div class='line'></div><div class='bottom'><span>Apple Apps / Core & API / MCP / Intelligence / Web</span><span>lassori.app</span></div><div class='ring'></div><div class='ring two'></div><img class='icon' alt='' src='data:image/png;base64,${icon}'></body></html>`,
+      `<html><style>
+        @font-face{font-family:'Playfair Display';src:url(data:font/woff2;base64,${playfair}) format('woff2');font-weight:400 900;font-style:normal}
+        @font-face{font-family:'Inter';src:url(data:font/woff2;base64,${inter}) format('woff2');font-weight:100 900;font-style:normal}
+        *{box-sizing:border-box}
+        body{margin:0;background:${tokens.backgroundPrimary.light};color:${tokens.textPrimary.light};font-family:Inter,sans-serif;padding:60px 72px}
+        .brand{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;letter-spacing:-0.4px}
+        .brand span{color:${tokens.textLink.light}}
+        p{font-size:18px;color:${tokens.textOrange.light};margin:42px 0 24px;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+        h1{font-family:'Playfair Display',serif;font-size:72px;line-height:1.05;letter-spacing:-1.6px;margin:0;font-weight:600}
+        .line{height:1px;background:${tokens.borderSubtle.light};margin-top:48px}
+        .bottom{display:flex;justify-content:space-between;font-size:15px;color:${tokens.textSecondary.light};margin-top:24px}
+        .icon{position:absolute;left:896px;top:92px;width:232px;border-radius:22.37%}
+      </style><body>
+        <div class='brand'>Lasso <span>RI</span></div>
+        <p>${description}</p>
+        <h1>${title}</h1>
+        <div class='line'></div>
+        <div class='bottom'><span>Apple Apps / Core & API / MCP / Monitoring / Web</span><span>lassori.app</span></div>
+        <img class='icon' alt='' src='data:image/png;base64,${icon}'>
+      </body></html>`,
     );
+    await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: `public/assets/og-${locale}.png` });
   }
 } finally {

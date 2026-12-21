@@ -5,6 +5,12 @@ publicação nem uma versão já distribuída.
 
 ## Unreleased
 
+- Adota o redesign editorial aprovado: papel creme, verde-floresta, laranja
+  queimado, Playfair Display, Inter e JetBrains Mono locais, telas reais do app
+  iOS e o mesmo layout em português e inglês.
+- Atualiza o guia de marca, as imagens sociais e a privacidade para fontes
+  locais, sem pedidos a CDNs.
+
 - Troca o ícone pela prancheta com três barras no cabeçalho, nos favicons claro e
   escuro, no ícone da tela de início, nas imagens sociais e no kit. Adiciona o
   manifest com ícones, inclusive um recortável para Android.
