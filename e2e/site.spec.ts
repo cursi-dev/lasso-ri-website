@@ -47,11 +47,11 @@ test('language navigation preserves the page, query and fragment', async ({
   page,
 }) => {
   await page.goto('/?source=check#app');
-  await page.getByRole('link', { name: 'English', exact: true }).click();
+  await page.getByRole('link', { name: 'EN · English', exact: true }).click();
   await expect(page).toHaveURL(/\/en\/\?source=check#app$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.goto('/privacy/?source=check');
-  await page.getByRole('link', { name: 'English', exact: true }).click();
+  await page.getByRole('link', { name: 'EN · English', exact: true }).click();
   await expect(page).toHaveURL(/\/en\/privacy\/\?source=check$/);
 });
 
@@ -88,7 +88,7 @@ test('navigation, reading and FAQ remain available without JavaScript', async ({
     'open',
     '',
   );
-  await page.getByRole('link', { name: 'English', exact: true }).click();
+  await page.getByRole('link', { name: 'EN · English', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await context.close();
 });

@@ -36,7 +36,7 @@ const socialImage = Astro.site
   : undefined;
 const allowIndex = import.meta.env.INDEX_SITE === 'true' && !noindex;
 const navigation = [
-  [t.nav[0], `${pagePath(locale)}#ecosystem`, page === 'home'],
+  [t.nav[0], `${pagePath(locale)}#ecosystem`, page === 'home' && !noindex],
   [t.nav[1], pagePath(locale, 'how-we-build'), page === 'how-we-build'],
   [t.nav[2], pagePath(locale, 'roadmap'), page === 'roadmap'],
   [t.nav[3], pagePath(locale, 'brand'), page === 'brand'],
@@ -201,7 +201,12 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
           }
         >
           {navigation.map(([label, href, current]) => (
-            <a href={href} aria-current={current ? 'page' : undefined}>
+            <a
+              href={href}
+              aria-current={
+                current ? (href.includes('#') ? 'true' : 'page') : undefined
+              }
+            >
               {label}
             </a>
           ))}
@@ -247,7 +252,7 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
             href={pagePath(otherLocale, page)}
             lang={otherLocale}
             hreflang={otherLocale}
-            aria-label={t.otherLanguage}
+            aria-label={`${t.otherLanguageShort} · ${t.otherLanguage}`}
           >
             {t.otherLanguageShort}
           </a>
@@ -259,7 +264,12 @@ const footerPages = ['privacy', 'terms', 'accessibility', 'roadmap'];
               }
             >
               {navigation.map(([label, href, current]) => (
-                <a href={href} aria-current={current ? 'page' : undefined}>
+                <a
+                  href={href}
+                  aria-current={
+                    current ? (href.includes('#') ? 'true' : 'page') : undefined
+                  }
+                >
                   {label}
                 </a>
               ))}
